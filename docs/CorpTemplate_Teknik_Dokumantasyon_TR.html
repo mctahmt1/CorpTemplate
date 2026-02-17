@@ -1,0 +1,159 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>CorpTemplate Teknik Dokumantasyon (TR)</title>
+  <style>
+    body { font-family: "DejaVu Sans", "Segoe UI", "Arial", sans-serif; color: #111; line-height: 1.45; margin: 28px; }
+    h1, h2, h3 { color: #1f2937; margin-bottom: 8px; }
+    h1 { font-size: 28px; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
+    h2 { font-size: 20px; margin-top: 26px; }
+    h3 { font-size: 16px; margin-top: 16px; }
+    p, li { font-size: 12px; }
+    code, pre { font-family: "Consolas", "Courier New", monospace; font-size: 11px; }
+    pre { background: #f3f4f6; padding: 10px; border-radius: 6px; overflow: auto; border: 1px solid #e5e7eb; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11px; }
+    th, td { border: 1px solid #d1d5db; padding: 6px 8px; vertical-align: top; text-align: left; }
+    th { background: #f9fafb; }
+    .muted { color: #6b7280; font-size: 11px; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+  <h1>CorpTemplate Teknik Dokumantasyon (TR)</h1>
+  <p class="muted">Olusturma zamani: 2026-02-17 07:22:36</p>
+
+  <h2>1) Proje Mimarisi (Api / Application / Domain / Infrastructure)</h2>
+  <ul>
+    <li><b>Api</b>: Controllerlar, middlewareler, auth/authorization konfigurasyonu, Swagger, request pipeline.</li>
+    <li><b>Application</b>: MediatR command/query handlerlari, DTOlar, FluentValidation validatorlari, pipeline behaviorlar (validation + logging).</li>
+    <li><b>Domain</b>: Entityler, interface sozlesmeleri, authorization sabitleri (RoleNames, PermissionCodes).</li>
+    <li><b>Infrastructure</b>: EF Core DbContext, repository implementasyonlari, token/password servisleri, localization servisleri, migrations.</li>
+  </ul>
+  <p>Bu dagilimla controller tarafi ince tutulur; is kurallari handlerlarda, veri erisimi repository katmaninda kalir.</p>
+
+  <h2>2) Auth Akisi</h2>
+  <h3>2.1 Login/Register/Refresh/Logout</h3>
+  <ul>
+    <li><code>POST /api/auth/register</code>: Yeni user olusturur, varsayilan rol olarak <code>User</code> atar, access+refresh token dondurur.</li>
+    <li><code>POST /api/auth/login</code>: Kimlik dogrular, role+permission claimleriyle access token uretir, refresh token kaydeder.</li>
+    <li><code>POST /api/auth/refresh</code>: Refresh tokeni revoke eder, yenisini olusturur, yeni access token dondurur.</li>
+    <li><code>POST /api/auth/logout</code>: Gonderilen refresh tokeni revoke eder.</li>
+  </ul>
+  <h3>2.2 TokenService Claim Yapisi</h3>
+  <ul>
+    <li><code>sub</code>: User Id</li>
+    <li><code>email</code>: User email</li>
+    <li><code>role</code>: Role claimleri</li>
+    <li><code>permission</code>: Permission claimleri</li>
+  </ul>
+  <h3>2.3 Refresh Token DB Mantigi</h3>
+  <ul>
+    <li>Refresh tokenlar <code>RefreshTokens</code> tablosunda saklanir.</li>
+    <li><code>RevokedAt</code> null degilse veya <code>ExpiresAt</code> gecmisse token aktif degildir.</li>
+    <li>Refresh ve logout islemlerinde token revoke edilerek tek seferlilik korunur.</li>
+  </ul>
+
+  <h2>3) Authorization (Policy + Permission)</h2>
+  <ul>
+    <li>Policy tanimlari: <code>src/CorpTemplate.Api/Authorization/Policies.cs</code>.</li>
+    <li>Permission kodlari: <code>src/CorpTemplate.Domain/Authorization/PermissionCodes.cs</code>.</li>
+    <li>Policyler <code>RequireClaim("permission", PermissionCodes.X)</code> ile claim tabanli calisir.</li>
+    <li>JWT icinde ilgili permission yoksa endpointe erisim verilmez.</li>
+  </ul>
+
+  <h2>4) Users Modulu ve CQRS Akisi</h2>
+  <h3>4.1 CQRS Akisi</h3>
+  <ul>
+    <li>Controller -> MediatR <code>Send(command/query)</code></li>
+    <li>Handler -> Repository/UoW -> EF Core</li>
+    <li>Sonuc -> DTO -> ApiResponse envelope</li>
+  </ul>
+  <h3>4.2 Controller Temizligi (Once/Sonra)</h3>
+  <ul>
+    <li><b>Once</b>: Controller icinde <code>new GetUserByIdQuery(id)</code>, <code>new DeleteUserCommand(id)</code> gibi olusturmalar vardi.</li>
+    <li><b>Sonra</b>: Route/body model binding ile dogrudan command/query alinip mediatora aktariliyor.</li>
+    <li><b>Ek kural</b>: <code>PUT /api/users/{id}</code> icin route-body Id uyusmazsa 400 donuluyor.</li>
+  </ul>
+
+  <div class="page-break"></div>
+  <h2>5) Son Yapilan Degisiklikler (Dosya Bazli)</h2>
+  <p>Asagidaki liste, son iterasyonlarda yapilan teknik degisikliklerin dosya bazli ozetidir.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Dosya</th>
+        <th>Ne Degisti?</th>
+        <th>Neden?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>src/CorpTemplate.Api/Controllers/UsersController.cs</td><td>new command/query olusturmalari kaldirildi; route-body Id uyusmazligina 400 eklendi.</td><td>Controller sorumlulugunu sade tutmak ve tutarlilik saglamak.</td></tr>
+      <tr><td>src/CorpTemplate.Api/Controllers/AdminLocalizationSettingsController.cs</td><td>Get endpointinde query model binding kullanildi.</td><td>Controller standardini birlestirmek.</td></tr>
+      <tr><td>src/CorpTemplate.Application/Users/Queries/GetUserById/GetUserByIdQuery.cs</td><td>Primary-constructor record yerine init property yapisi.</td><td>Route model binding uyumlulugu.</td></tr>
+      <tr><td>src/CorpTemplate.Application/Users/Commands/DeleteUser/DeleteUserCommand.cs</td><td>Primary-constructor record yerine init property yapisi.</td><td>Route model binding uyumlulugu.</td></tr>
+      <tr><td>src/CorpTemplate.Domain/Authorization/RoleNames.cs</td><td><code>User</code> role sabiti eklendi.</td><td>Register varsayilan rolunu adminden ayirmak.</td></tr>
+      <tr><td>src/CorpTemplate.Application/Auth/Commands/Register/RegisterCommandHandler.cs</td><td>Varsayilan rol atamasi <code>Admin</code> yerine <code>User</code> yapildi.</td><td>Guvenlik geregi adminin otomatik atanmasini engellemek.</td></tr>
+      <tr><td>src/CorpTemplate.Domain/Interfaces/Security/ITokenService.cs</td><td><code>GetAccessTokenExpiresAt()</code> eklendi.</td><td>Expiry bilgisini tek kaynaktan yonetmek (DRY).</td></tr>
+      <tr><td>src/CorpTemplate.Infrastructure/Security/TokenService.cs</td><td>Expiry hesabi servis methoduna tasindi.</td><td>Sabit dakika kullanimini kaldirmak.</td></tr>
+      <tr><td>src/CorpTemplate.Application/Auth/Commands/Login/LoginCommandHandler.cs</td><td>Access token expiry servis methodundan alinmaya baslandi.</td><td>Token suresi tutarliligi.</td></tr>
+      <tr><td>src/CorpTemplate.Application/Auth/Commands/Refresh/RefreshTokenCommandHandler.cs</td><td>Access token expiry servis methodundan alinmaya baslandi.</td><td>Token suresi tutarliligi.</td></tr>
+      <tr><td>src/CorpTemplate.Infrastructure/Persistence/Seed/IdentitySeedData.cs</td><td>User role id seed sabiti eklendi.</td><td>User rolunun migration ile olusmasi.</td></tr>
+      <tr><td>src/CorpTemplate.Infrastructure/Persistence/Configurations/RoleConfiguration.cs</td><td>Role seedine <code>User</code> eklendi.</td><td>Register akisinin role bagimliligini karsilamak.</td></tr>
+      <tr><td>src/CorpTemplate.Infrastructure/Migrations/20260217040536_AddUserDefaultRoleSeed.cs</td><td>Yeni migration eklendi.</td><td>User role seed degisikligini DB'ye tasimak.</td></tr>
+      <tr><td>ui/admin/Program.cs</td><td>Session/auth middleware ve login/register serbest gecis kurali eklendi.</td><td>Admin UI auth akisinin stabil calismasi.</td></tr>
+      <tr><td>ui/admin/Configuration/AdminApiOptions.cs</td><td>API base URL/path konfigurasyonu eklendi.</td><td>UI-API endpoint baglantisini konfigure etmek.</td></tr>
+      <tr><td>ui/admin/Api/*</td><td>Api envelope contractlari ve HTTP client eklendi.</td><td>Admin UI'den API cagri katmanini standartlastirmak.</td></tr>
+      <tr><td>ui/admin/Security/*</td><td>Session tabanli JWT saklama ve permission kontrolu eklendi.</td><td>Menu/sayfa yetki filtrelemesi yapmak.</td></tr>
+      <tr><td>ui/admin/Pages/Login.cshtml(.cs)</td><td>Layout kaldirildi, Tag Helper validasyon + ModelState mapleme eklendi.</td><td>UI validasyonunu ASP.NET standardina cekmek.</td></tr>
+      <tr><td>ui/admin/Pages/Register.cshtml(.cs)</td><td>Yeni register sayfasi eklendi, layout kapali, Tag Helper validasyonlu.</td><td>Auth akisinin UI tarafini tamamlamak.</td></tr>
+      <tr><td>ui/admin/Pages/Logout.cshtml.cs</td><td>Logout akisi API ile tutarli kaldi.</td><td>Session temizligi + API logout uyumu.</td></tr>
+      <tr><td>.template.config/template.json</td><td>dotnet new template metadata/symbols eklendi.</td><td>Projenin yeniden kullanilabilir template olmasi.</td></tr>
+      <tr><td>CorpTemplate.sln</td><td>Solution pathleri src/ui duzenine gore duzeltildi.</td><td>Ilk build surecini stabil hale getirmek.</td></tr>
+      <tr><td>README.md</td><td>Template kullanimi, build/run ve admin baglanti ayarlari guncellendi.</td><td>Kurulum ve operasyon bilgilerini netlestirmek.</td></tr>
+      <tr><td>tools/generate-docs.ps1</td><td>Bu PDF'i otomatik ureten script eklendi.</td><td>Tek komutla dokumantasyon uretimi.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6) dotnet new Template Donusumu</h2>
+  <h3>6.1 template.json Ozet</h3>
+  <ul>
+    <li><code>sourceName: CorpTemplate</code> ile ad/namespace replace edilir.</li>
+    <li><code>shortName: corpmono</code> ile template cagirilir.</li>
+    <li><code>includeAdminUi</code> bool symbolu ile <code>ui/admin</code> dahil/haric secilebilir.</li>
+    <li><code>adminApiBaseUrl</code> sembolu ile adminin API adresi uretilirken degistirilebilir.</li>
+  </ul>
+  <h3>6.2 Komutlar</h3>
+  <pre>dotnet new install .
+dotnet new corpmono -n MyCompany.Platform
+dotnet new corpmono -n MyCompany.Platform --includeAdminUi false</pre>
+
+  <h2>7) Admin UI Entegrasyonu</h2>
+  <ul>
+    <li>Login/register cevaplarindaki JWT bilgisi session icinde saklanir.</li>
+    <li>Permission claimleri token'dan okunur ve menu/sayfa erisimi buna gore belirlenir.</li>
+    <li>Logout'ta API'ye refresh token ile cikis cagrisi yapilir, sonra session temizlenir.</li>
+    <li>Users ve Localization ekranlari API envelope formatini baz alir; hata mesajlari UI'ye yansitilir.</li>
+  </ul>
+
+  <h2>8) Build/Test Adimlari ve Sik Hatalar</h2>
+  <h3>8.1 Build</h3>
+  <pre>dotnet build src/CorpTemplate.Api/CorpTemplate.Api.csproj
+dotnet build ui/admin/Admin.csproj
+dotnet build CorpTemplate.sln -c Release</pre>
+  <h3>8.2 Calistirma</h3>
+  <pre>dotnet run --project src/CorpTemplate.Api/CorpTemplate.Api.csproj
+dotnet run --project ui/admin/Admin.csproj --launch-profile https</pre>
+  <h3>8.3 Sik Hatalar</h3>
+  <ul>
+    <li><b>Port cakismasi</b>: launchSettings portunu degistirin veya cakisan sureci sonlandirin.</li>
+    <li><b>Migration uyusmazligi</b>: yeni migration ekleyip <code>database update</code> calistirin.</li>
+    <li><b>Admin API baglanamiyor</b>: <code>ui/admin/appsettings*.json</code> icindeki <code>Api:BaseUrl</code> degerini kontrol edin.</li>
+    <li><b>Dil prefix problemi</b>: localization ayari degisince route davranisi icin API yeniden baslatilmalidir.</li>
+  </ul>
+
+  <h2>PDF Uretim Scripti</h2>
+  <pre>powershell -ExecutionPolicy Bypass -File tools/generate-docs.ps1</pre>
+  <p>Bagimlilik: Windows'ta Chrome/Edge kurulu olmalidir (headless PDF baski icin).</p>
+</body>
+</html>

@@ -1,0 +1,201 @@
+﻿/*!
+ * Mctadmin v1.4.0 (https://mctadmin.io)
+ * Copyright 2018-2025 The Mctadmin Authors
+ * Copyright 2018-2025 codecalm.net PaweÅ‚ Kuna
+ * Licensed under MIT (https://github.com/mctadmin/mctadmin/blob/master/LICENSE)
+ */
+[data-bs-theme-base=slate] {
+    --mct-gray-50: #f8fafc;
+    --mct-gray-100: #f1f5f9;
+    --mct-gray-200: #e2e8f0;
+    --mct-gray-300: #cbd5e1;
+    --mct-gray-400: #94a3b8;
+    --mct-gray-500: #64748b;
+    --mct-gray-600: #475569;
+    --mct-gray-700: #334155;
+    --mct-gray-800: #1e293b;
+    --mct-gray-900: #0f172a;
+    --mct-gray-950: #020617
+}
+
+[data-bs-theme-base=gray] {
+    --mct-gray-50: #f9fafb;
+    --mct-gray-100: #f3f4f6;
+    --mct-gray-200: #e5e7eb;
+    --mct-gray-300: #d1d5db;
+    --mct-gray-400: #9ca3af;
+    --mct-gray-500: #6b7280;
+    --mct-gray-600: #4b5563;
+    --mct-gray-700: #374151;
+    --mct-gray-800: #1f2937;
+    --mct-gray-900: #111827;
+    --mct-gray-950: #030712
+}
+
+[data-bs-theme-base=zinc] {
+    --mct-gray-50: #fafafa;
+    --mct-gray-100: #f4f4f5;
+    --mct-gray-200: #e4e4e7;
+    --mct-gray-300: #d4d4d8;
+    --mct-gray-400: #a1a1aa;
+    --mct-gray-500: #71717a;
+    --mct-gray-600: #52525b;
+    --mct-gray-700: #3f3f46;
+    --mct-gray-800: #27272a;
+    --mct-gray-900: #18181b;
+    --mct-gray-950: #09090b
+}
+
+[data-bs-theme-base=neutral] {
+    --mct-gray-50: #fafafa;
+    --mct-gray-100: #f5f5f5;
+    --mct-gray-200: #e5e5e5;
+    --mct-gray-300: #d4d4d4;
+    --mct-gray-400: #a3a3a3;
+    --mct-gray-500: #737373;
+    --mct-gray-600: #525252;
+    --mct-gray-700: #404040;
+    --mct-gray-800: #262626;
+    --mct-gray-900: #171717;
+    --mct-gray-950: #0a0a0a
+}
+
+[data-bs-theme-base=stone] {
+    --mct-gray-50: #fafaf9;
+    --mct-gray-100: #f5f5f4;
+    --mct-gray-200: #e7e5e4;
+    --mct-gray-300: #d6d3d1;
+    --mct-gray-400: #a8a29e;
+    --mct-gray-500: #78716c;
+    --mct-gray-600: #57534e;
+    --mct-gray-700: #44403c;
+    --mct-gray-800: #292524;
+    --mct-gray-900: #1c1917;
+    --mct-gray-950: #0c0a09
+}
+
+[data-bs-theme-base=pink] {
+    --mct-gray-50: #fdf2f8;
+    --mct-gray-100: #fce7f3;
+    --mct-gray-200: #fbcfe8;
+    --mct-gray-300: #f9a8d4;
+    --mct-gray-400: #f472b6;
+    --mct-gray-500: #ec4899;
+    --mct-gray-600: #db2777;
+    --mct-gray-700: #be185d;
+    --mct-gray-800: #9d174d;
+    --mct-gray-900: #831843;
+    --mct-gray-950: #500724
+}
+
+[data-bs-theme-primary=blue] {
+    --mct-primary: #066fd1;
+    --mct-primary-rgb: 6, 111, 209
+}
+
+[data-bs-theme-primary=azure] {
+    --mct-primary: #4299e1;
+    --mct-primary-rgb: 66, 153, 225
+}
+
+[data-bs-theme-primary=indigo] {
+    --mct-primary: #4263eb;
+    --mct-primary-rgb: 66, 99, 235
+}
+
+[data-bs-theme-primary=purple] {
+    --mct-primary: #ae3ec9;
+    --mct-primary-rgb: 174, 62, 201
+}
+
+[data-bs-theme-primary=pink] {
+    --mct-primary: #d6336c;
+    --mct-primary-rgb: 214, 51, 108
+}
+
+[data-bs-theme-primary=red] {
+    --mct-primary: #d63939;
+    --mct-primary-rgb: 214, 57, 57
+}
+
+[data-bs-theme-primary=orange] {
+    --mct-primary: #f76707;
+    --mct-primary-rgb: 247, 103, 7
+}
+
+[data-bs-theme-primary=yellow] {
+    --mct-primary: #f59f00;
+    --mct-primary-rgb: 245, 159, 0
+}
+
+[data-bs-theme-primary=lime] {
+    --mct-primary: #74b816;
+    --mct-primary-rgb: 116, 184, 22
+}
+
+[data-bs-theme-primary=green] {
+    --mct-primary: #2fb344;
+    --mct-primary-rgb: 47, 179, 68
+}
+
+[data-bs-theme-primary=teal] {
+    --mct-primary: #0ca678;
+    --mct-primary-rgb: 12, 166, 120
+}
+
+[data-bs-theme-primary=cyan] {
+    --mct-primary: #17a2b8;
+    --mct-primary-rgb: 23, 162, 184
+}
+
+[data-bs-theme-radius="0"] {
+    --mct-border-radius-scale: 0
+}
+
+[data-bs-theme-radius="0.5"] {
+    --mct-border-radius-scale: 0.5
+}
+
+[data-bs-theme-radius="1"] {
+    --mct-border-radius-scale: 1
+}
+
+[data-bs-theme-radius="1.5"] {
+    --mct-border-radius-scale: 1.5
+}
+
+[data-bs-theme-radius="2"] {
+    --mct-border-radius-scale: 2
+}
+
+[data-bs-theme-primary=inverted] {
+    --mct-primary: var(--mct-gray-800);
+    --mct-primary-fg: var(--mct-light);
+    --mct-primary-rgb: 31, 41, 55
+}
+
+[data-bs-theme-primary=inverted] [data-bs-theme=dark],
+[data-bs-theme-primary=inverted][data-bs-theme=dark] {
+    --mct-primary: #f9fafb;
+    --mct-primary-fg: var(--mct-dark);
+    --mct-primary-rgb: 249, 250, 251
+}
+
+[data-bs-theme-font=monospace] {
+    --mct-body-font-family: var(--mct-font-monospace);
+    --mct-body-font-size: 80%
+}
+
+[data-bs-theme-font=sans-serif] {
+    --mct-body-font-family: var(--mct-font-sans-serif)
+}
+
+[data-bs-theme-font=serif] {
+    --mct-body-font-family: var(--mct-font-serif)
+}
+
+[data-bs-theme-font=comic] {
+    --mct-body-font-family: var(--mct-font-comic)
+}
+
+/*# sourceMappingURL=mctadmin-themes.min.css.map */

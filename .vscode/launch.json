@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Admin UI (HTTPS Debug)",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/ui/admin/bin/Debug/net9.0/Admin.dll",
+            "cwd": "${workspaceFolder}/ui/admin",
+            "stopAtEntry": false,
+            "hotReloadEnabled": true,
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "ASPNETCORE_URLS": "https://localhost:7271"
+            },
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+                "uriFormat": "%s/admin"
+            }
+        },
+        {
+            "request": "launch",
+            "type": "chrome",
+            "name": "Launch Chrome against admin",
+            "url": "https://localhost:7271/admin",
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}

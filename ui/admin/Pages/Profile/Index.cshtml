@@ -1,0 +1,103 @@
+@page
+@model Admin.Pages.Profile.IndexModel
+@{
+  ViewData["Title"] = "Profilim";
+}
+
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h2 class="page-title">Profilim</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="container-xl">
+    @if (TempData["SuccessMessage"] is string successMessage && !string.IsNullOrWhiteSpace(successMessage))
+    {
+      <div class="alert alert-success" role="alert">@successMessage</div>
+    }
+    <div class="row row-deck row-cards">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <h3 class="mb-3">Rolum</h3>
+            <div class="h2 mb-0">@Model.RolesDisplay</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Hesap Bilgileri</h3></div>
+          <div class="card-body">
+            @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+            {
+              <div class="alert alert-danger">@Model.ErrorMessage</div>
+            }
+
+            <dl class="row">
+              <dt class="col-4">E-posta</dt>
+              <dd class="col-8">@Model.Profile.Email</dd>
+              <dt class="col-4">Ad</dt>
+              <dd class="col-8">@Model.Profile.DisplayName</dd>
+              <dt class="col-4">Durum</dt>
+              <dd class="col-8">@(Model.Profile.IsActive ? "Aktif" : "Pasif")</dd>
+              <dt class="col-4">Olusturma</dt>
+              <dd class="col-8">@Model.Profile.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Adimi Guncelle</h3></div>
+          <div class="card-body">
+            <form method="post" asp-page-handler="UpdateName" novalidate>
+              <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+              <div class="mb-3">
+                <label asp-for="NameInput.DisplayName" class="form-label"></label>
+                <input asp-for="NameInput.DisplayName" class="form-control" />
+                <span asp-validation-for="NameInput.DisplayName" class="text-danger"></span>
+              </div>
+              <button type="submit" class="btn btn-primary">Kaydet</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Sifremi Guncelle</h3></div>
+          <div class="card-body">
+            <form method="post" asp-page-handler="ChangePassword" novalidate>
+              <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label asp-for="PasswordInput.CurrentPassword" class="form-label"></label>
+                  <input asp-for="PasswordInput.CurrentPassword" class="form-control" type="password" autocomplete="current-password" />
+                  <span asp-validation-for="PasswordInput.CurrentPassword" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label asp-for="PasswordInput.NewPassword" class="form-label"></label>
+                  <input asp-for="PasswordInput.NewPassword" class="form-control" type="password" autocomplete="new-password" />
+                  <span asp-validation-for="PasswordInput.NewPassword" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label asp-for="PasswordInput.ConfirmNewPassword" class="form-label"></label>
+                  <input asp-for="PasswordInput.ConfirmNewPassword" class="form-control" type="password" autocomplete="new-password" />
+                  <span asp-validation-for="PasswordInput.ConfirmNewPassword" class="text-danger"></span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-warning">Sifreyi Guncelle</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1075 @@
+﻿.flag {
+    position: relative;
+    display: inline-block;
+    height: 2.5rem;
+    aspect-ratio: 1.33333;
+    background: no-repeat center/cover;
+    box-shadow: var(--mct-shadow-border);
+    border-radius: var(--mct-border-radius);
+    vertical-align: bottom
+}
+
+.flag.flag-country-np {
+    box-shadow: none;
+    border-radius: 0
+}
+
+.flag-country-ad {
+    background-image: url("/wwwroot/assets/img/flags/ad.svg")
+}
+
+.flag-country-af {
+    background-image: url("/wwwroot/assets/img/flags/af.svg")
+}
+
+.flag-country-ae {
+    background-image: url("/wwwroot/assets/img/flags/ae.svg")
+}
+
+.flag-country-afrun {
+    background-image: url("/wwwroot/assets/img/flags/afrun.svg")
+}
+
+.flag-country-ag {
+    background-image: url("/wwwroot/assets/img/flags/ag.svg")
+}
+
+.flag-country-ai {
+    background-image: url("/wwwroot/assets/img/flags/ai.svg")
+}
+
+.flag-country-al {
+    background-image: url("/wwwroot/assets/img/flags/al.svg")
+}
+
+.flag-country-am {
+    background-image: url("/wwwroot/assets/img/flags/am.svg")
+}
+
+.flag-country-ao {
+    background-image: url("/wwwroot/assets/img/flags/ao.svg")
+}
+
+.flag-country-aq {
+    background-image: url("/wwwroot/assets/img/flags/aq.svg")
+}
+
+.flag-country-ar {
+    background-image: url("/wwwroot/assets/img/flags/ar.svg")
+}
+
+.flag-country-as {
+    background-image: url("/wwwroot/assets/img/flags/as.svg")
+}
+
+.flag-country-at {
+    background-image: url("/wwwroot/assets/img/flags/at.svg")
+}
+
+.flag-country-au {
+    background-image: url("/wwwroot/assets/img/flags/au.svg")
+}
+
+.flag-country-aw {
+    background-image: url("/wwwroot/assets/img/flags/aw.svg")
+}
+
+.flag-country-ax {
+    background-image: url("/wwwroot/assets/img/flags/ax.svg")
+}
+
+.flag-country-az {
+    background-image: url("/wwwroot/assets/img/flags/az.svg")
+}
+
+.flag-country-ba {
+    background-image: url("/wwwroot/assets/img/flags/ba.svg")
+}
+
+.flag-country-bb {
+    background-image: url("/wwwroot/assets/img/flags/bb.svg")
+}
+
+.flag-country-bd {
+    background-image: url("/wwwroot/assets/img/flags/bd.svg")
+}
+
+.flag-country-be {
+    background-image: url("/wwwroot/assets/img/flags/be.svg")
+}
+
+.flag-country-bf {
+    background-image: url("/wwwroot/assets/img/flags/bf.svg")
+}
+
+.flag-country-bg {
+    background-image: url("/wwwroot/assets/img/flags/bg.svg")
+}
+
+.flag-country-bh {
+    background-image: url("/wwwroot/assets/img/flags/bh.svg")
+}
+
+.flag-country-bi {
+    background-image: url("/wwwroot/assets/img/flags/bi.svg")
+}
+
+.flag-country-bj {
+    background-image: url("/wwwroot/assets/img/flags/bj.svg")
+}
+
+.flag-country-bl {
+    background-image: url("/wwwroot/assets/img/flags/bl.svg")
+}
+
+.flag-country-bm {
+    background-image: url("/wwwroot/assets/img/flags/bm.svg")
+}
+
+.flag-country-bn {
+    background-image: url("/wwwroot/assets/img/flags/bn.svg")
+}
+
+.flag-country-bo {
+    background-image: url("/wwwroot/assets/img/flags/bo.svg")
+}
+
+.flag-country-bq-bo {
+    background-image: url("/wwwroot/assets/img/flags/bq-bo.svg")
+}
+
+.flag-country-bq-sa {
+    background-image: url("/wwwroot/assets/img/flags/bq-sa.svg")
+}
+
+.flag-country-bq-se {
+    background-image: url("/wwwroot/assets/img/flags/bq-se.svg")
+}
+
+.flag-country-br {
+    background-image: url("/wwwroot/assets/img/flags/br.svg")
+}
+
+.flag-country-bs {
+    background-image: url("/wwwroot/assets/img/flags/bs.svg")
+}
+
+.flag-country-bt {
+    background-image: url("/wwwroot/assets/img/flags/bt.svg")
+}
+
+.flag-country-bv {
+    background-image: url("/wwwroot/assets/img/flags/bv.svg")
+}
+
+.flag-country-bw {
+    background-image: url("/wwwroot/assets/img/flags/bw.svg")
+}
+
+.flag-country-by {
+    background-image: url("/wwwroot/assets/img/flags/by.svg")
+}
+
+.flag-country-bz {
+    background-image: url("/wwwroot/assets/img/flags/bz.svg")
+}
+
+.flag-country-ca {
+    background-image: url("/wwwroot/assets/img/flags/ca.svg")
+}
+
+.flag-country-cc {
+    background-image: url("/wwwroot/assets/img/flags/cc.svg")
+}
+
+.flag-country-cd {
+    background-image: url("/wwwroot/assets/img/flags/cd.svg")
+}
+
+.flag-country-cf {
+    background-image: url("/wwwroot/assets/img/flags/cf.svg")
+}
+
+.flag-country-cg {
+    background-image: url("/wwwroot/assets/img/flags/cg.svg")
+}
+
+.flag-country-ch {
+    background-image: url("/wwwroot/assets/img/flags/ch.svg")
+}
+
+.flag-country-ci {
+    background-image: url("/wwwroot/assets/img/flags/ci.svg")
+}
+
+.flag-country-ck {
+    background-image: url("/wwwroot/assets/img/flags/ck.svg")
+}
+
+.flag-country-cl {
+    background-image: url("/wwwroot/assets/img/flags/cl.svg")
+}
+
+.flag-country-cm {
+    background-image: url("/wwwroot/assets/img/flags/cm.svg")
+}
+
+.flag-country-cn {
+    background-image: url("/wwwroot/assets/img/flags/cn.svg")
+}
+
+.flag-country-co {
+    background-image: url("/wwwroot/assets/img/flags/co.svg")
+}
+
+.flag-country-cr {
+    background-image: url("/wwwroot/assets/img/flags/cr.svg")
+}
+
+.flag-country-cu {
+    background-image: url("/wwwroot/assets/img/flags/cu.svg")
+}
+
+.flag-country-cv {
+    background-image: url("/wwwroot/assets/img/flags/cv.svg")
+}
+
+.flag-country-cw {
+    background-image: url("/wwwroot/assets/img/flags/cw.svg")
+}
+
+.flag-country-cx {
+    background-image: url("/wwwroot/assets/img/flags/cx.svg")
+}
+
+.flag-country-cy {
+    background-image: url("/wwwroot/assets/img/flags/cy.svg")
+}
+
+.flag-country-cz {
+    background-image: url("/wwwroot/assets/img/flags/cz.svg")
+}
+
+.flag-country-de {
+    background-image: url("/wwwroot/assets/img/flags/de.svg")
+}
+
+.flag-country-dj {
+    background-image: url("/wwwroot/assets/img/flags/dj.svg")
+}
+
+.flag-country-dk {
+    background-image: url("/wwwroot/assets/img/flags/dk.svg")
+}
+
+.flag-country-dm {
+    background-image: url("/wwwroot/assets/img/flags/dm.svg")
+}
+
+.flag-country-do {
+    background-image: url("/wwwroot/assets/img/flags/do.svg")
+}
+
+.flag-country-dz {
+    background-image: url("/wwwroot/assets/img/flags/dz.svg")
+}
+
+.flag-country-ec {
+    background-image: url("/wwwroot/assets/img/flags/ec.svg")
+}
+
+.flag-country-ee {
+    background-image: url("/wwwroot/assets/img/flags/ee.svg")
+}
+
+.flag-country-eg {
+    background-image: url("/wwwroot/assets/img/flags/eg.svg")
+}
+
+.flag-country-eh {
+    background-image: url("/wwwroot/assets/img/flags/eh.svg")
+}
+
+.flag-country-er {
+    background-image: url("/wwwroot/assets/img/flags/er.svg")
+}
+
+.flag-country-es {
+    background-image: url("/wwwroot/assets/img/flags/es.svg")
+}
+
+.flag-country-et {
+    background-image: url("/wwwroot/assets/img/flags/et.svg")
+}
+
+.flag-country-eu {
+    background-image: url("/wwwroot/assets/img/flags/eu.svg")
+}
+
+.flag-country-fi {
+    background-image: url("/wwwroot/assets/img/flags/fi.svg")
+}
+
+.flag-country-fj {
+    background-image: url("/wwwroot/assets/img/flags/fj.svg")
+}
+
+.flag-country-fk {
+    background-image: url("/wwwroot/assets/img/flags/fk.svg")
+}
+
+.flag-country-fm {
+    background-image: url("/wwwroot/assets/img/flags/fm.svg")
+}
+
+.flag-country-fo {
+    background-image: url("/wwwroot/assets/img/flags/fo.svg")
+}
+
+.flag-country-fr {
+    background-image: url("/wwwroot/assets/img/flags/fr.svg")
+}
+
+.flag-country-ga {
+    background-image: url("/wwwroot/assets/img/flags/ga.svg")
+}
+
+.flag-country-gb-eng {
+    background-image: url("/wwwroot/assets/img/flags/gb-eng.svg")
+}
+
+.flag-country-gb-sct {
+    background-image: url("/wwwroot/assets/img/flags/gb-sct.svg")
+}
+
+.flag-country-gb {
+    background-image: url("/wwwroot/assets/img/flags/gb.svg")
+}
+
+.flag-country-gb-wls {
+    background-image: url("/wwwroot/assets/img/flags/gb-wls.svg")
+}
+
+.flag-country-gb-nir {
+    background-image: url("/wwwroot/assets/img/flags/gb-nir.svg")
+}
+
+.flag-country-gd {
+    background-image: url("/wwwroot/assets/img/flags/gd.svg")
+}
+
+.flag-country-ge {
+    background-image: url("/wwwroot/assets/img/flags/ge.svg")
+}
+
+.flag-country-gf {
+    background-image: url("/wwwroot/assets/img/flags/gf.svg")
+}
+
+.flag-country-gg {
+    background-image: url("/wwwroot/assets/img/flags/gg.svg")
+}
+
+.flag-country-gh {
+    background-image: url("/wwwroot/assets/img/flags/gh.svg")
+}
+
+.flag-country-gi {
+    background-image: url("/wwwroot/assets/img/flags/gi.svg")
+}
+
+.flag-country-gl {
+    background-image: url("/wwwroot/assets/img/flags/gl.svg")
+}
+
+.flag-country-gm {
+    background-image: url("/wwwroot/assets/img/flags/gm.svg")
+}
+
+.flag-country-gn {
+    background-image: url("/wwwroot/assets/img/flags/gn.svg")
+}
+
+.flag-country-gp {
+    background-image: url("/wwwroot/assets/img/flags/gp.svg")
+}
+
+.flag-country-gq {
+    background-image: url("/wwwroot/assets/img/flags/gq.svg")
+}
+
+.flag-country-gr {
+    background-image: url("/wwwroot/assets/img/flags/gr.svg")
+}
+
+.flag-country-gs {
+    background-image: url("/wwwroot/assets/img/flags/gs.svg")
+}
+
+.flag-country-gt {
+    background-image: url("/wwwroot/assets/img/flags/gt.svg")
+}
+
+.flag-country-gu {
+    background-image: url("/wwwroot/assets/img/flags/gu.svg")
+}
+
+.flag-country-gw {
+    background-image: url("/wwwroot/assets/img/flags/gw.svg")
+}
+
+.flag-country-gy {
+    background-image: url("/wwwroot/assets/img/flags/gy.svg")
+}
+
+.flag-country-hk {
+    background-image: url("/wwwroot/assets/img/flags/hk.svg")
+}
+
+.flag-country-hm {
+    background-image: url("/wwwroot/assets/img/flags/hm.svg")
+}
+
+.flag-country-hn {
+    background-image: url("/wwwroot/assets/img/flags/hn.svg")
+}
+
+.flag-country-hr {
+    background-image: url("/wwwroot/assets/img/flags/hr.svg")
+}
+
+.flag-country-ht {
+    background-image: url("/wwwroot/assets/img/flags/ht.svg")
+}
+
+.flag-country-hu {
+    background-image: url("/wwwroot/assets/img/flags/hu.svg")
+}
+
+.flag-country-id {
+    background-image: url("/wwwroot/assets/img/flags/id.svg")
+}
+
+.flag-country-ie {
+    background-image: url("/wwwroot/assets/img/flags/ie.svg")
+}
+
+.flag-country-il {
+    background-image: url("/wwwroot/assets/img/flags/il.svg")
+}
+
+.flag-country-im {
+    background-image: url("/wwwroot/assets/img/flags/im.svg")
+}
+
+.flag-country-in {
+    background-image: url("/wwwroot/assets/img/flags/in.svg")
+}
+
+.flag-country-io {
+    background-image: url("/wwwroot/assets/img/flags/io.svg")
+}
+
+.flag-country-iq {
+    background-image: url("/wwwroot/assets/img/flags/iq.svg")
+}
+
+.flag-country-ir {
+    background-image: url("/wwwroot/assets/img/flags/ir.svg")
+}
+
+.flag-country-is {
+    background-image: url("/wwwroot/assets/img/flags/is.svg")
+}
+
+.flag-country-it {
+    background-image: url("/wwwroot/assets/img/flags/it.svg")
+}
+
+.flag-country-je {
+    background-image: url("/wwwroot/assets/img/flags/je.svg")
+}
+
+.flag-country-jm {
+    background-image: url("/wwwroot/assets/img/flags/jm.svg")
+}
+
+.flag-country-jo {
+    background-image: url("/wwwroot/assets/img/flags/jo.svg")
+}
+
+.flag-country-jp {
+    background-image: url("/wwwroot/assets/img/flags/jp.svg")
+}
+
+.flag-country-ke {
+    background-image: url("/wwwroot/assets/img/flags/ke.svg")
+}
+
+.flag-country-kg {
+    background-image: url("/wwwroot/assets/img/flags/kg.svg")
+}
+
+.flag-country-kh {
+    background-image: url("/wwwroot/assets/img/flags/kh.svg")
+}
+
+.flag-country-ki {
+    background-image: url("/wwwroot/assets/img/flags/ki.svg")
+}
+
+.flag-country-km {
+    background-image: url("/wwwroot/assets/img/flags/km.svg")
+}
+
+.flag-country-kn {
+    background-image: url("/wwwroot/assets/img/flags/kn.svg")
+}
+
+.flag-country-kp {
+    background-image: url("/wwwroot/assets/img/flags/kp.svg")
+}
+
+.flag-country-kr {
+    background-image: url("/wwwroot/assets/img/flags/kr.svg")
+}
+
+.flag-country-kw {
+    background-image: url("/wwwroot/assets/img/flags/kw.svg")
+}
+
+.flag-country-ky {
+    background-image: url("/wwwroot/assets/img/flags/ky.svg")
+}
+
+.flag-country-kz {
+    background-image: url("/wwwroot/assets/img/flags/kz.svg")
+}
+
+.flag-country-la {
+    background-image: url("/wwwroot/assets/img/flags/la.svg")
+}
+
+.flag-country-lb {
+    background-image: url("/wwwroot/assets/img/flags/lb.svg")
+}
+
+.flag-country-lc {
+    background-image: url("/wwwroot/assets/img/flags/lc.svg")
+}
+
+.flag-country-li {
+    background-image: url("/wwwroot/assets/img/flags/li.svg")
+}
+
+.flag-country-lk {
+    background-image: url("/wwwroot/assets/img/flags/lk.svg")
+}
+
+.flag-country-lr {
+    background-image: url("/wwwroot/assets/img/flags/lr.svg")
+}
+
+.flag-country-ls {
+    background-image: url("/wwwroot/assets/img/flags/ls.svg")
+}
+
+.flag-country-lt {
+    background-image: url("/wwwroot/assets/img/flags/lt.svg")
+}
+
+.flag-country-lu {
+    background-image: url("/wwwroot/assets/img/flags/lu.svg")
+}
+
+.flag-country-lv {
+    background-image: url("/wwwroot/assets/img/flags/lv.svg")
+}
+
+.flag-country-ly {
+    background-image: url("/wwwroot/assets/img/flags/ly.svg")
+}
+
+.flag-country-ma {
+    background-image: url("/wwwroot/assets/img/flags/ma.svg")
+}
+
+.flag-country-mc {
+    background-image: url("/wwwroot/assets/img/flags/mc.svg")
+}
+
+.flag-country-md {
+    background-image: url("/wwwroot/assets/img/flags/md.svg")
+}
+
+.flag-country-me {
+    background-image: url("/wwwroot/assets/img/flags/me.svg")
+}
+
+.flag-country-mf {
+    background-image: url("/wwwroot/assets/img/flags/mf.svg")
+}
+
+.flag-country-mg {
+    background-image: url("/wwwroot/assets/img/flags/mg.svg")
+}
+
+.flag-country-mh {
+    background-image: url("/wwwroot/assets/img/flags/mh.svg")
+}
+
+.flag-country-mk {
+    background-image: url("/wwwroot/assets/img/flags/mk.svg")
+}
+
+.flag-country-ml {
+    background-image: url("/wwwroot/assets/img/flags/ml.svg")
+}
+
+.flag-country-mm {
+    background-image: url("/wwwroot/assets/img/flags/mm.svg")
+}
+
+.flag-country-mn {
+    background-image: url("/wwwroot/assets/img/flags/mn.svg")
+}
+
+.flag-country-mo {
+    background-image: url("/wwwroot/assets/img/flags/mo.svg")
+}
+
+.flag-country-mp {
+    background-image: url("/wwwroot/assets/img/flags/mp.svg")
+}
+
+.flag-country-mq {
+    background-image: url("/wwwroot/assets/img/flags/mq.svg")
+}
+
+.flag-country-mr {
+    background-image: url("/wwwroot/assets/img/flags/mr.svg")
+}
+
+.flag-country-ms {
+    background-image: url("/wwwroot/assets/img/flags/ms.svg")
+}
+
+.flag-country-mt {
+    background-image: url("/wwwroot/assets/img/flags/mt.svg")
+}
+
+.flag-country-mu {
+    background-image: url("/wwwroot/assets/img/flags/mu.svg")
+}
+
+.flag-country-mv {
+    background-image: url("/wwwroot/assets/img/flags/mv.svg")
+}
+
+.flag-country-mw {
+    background-image: url("/wwwroot/assets/img/flags/mw.svg")
+}
+
+.flag-country-mx {
+    background-image: url("/wwwroot/assets/img/flags/mx.svg")
+}
+
+.flag-country-my {
+    background-image: url("/wwwroot/assets/img/flags/my.svg")
+}
+
+.flag-country-mz {
+    background-image: url("/wwwroot/assets/img/flags/mz.svg")
+}
+
+.flag-country-na {
+    background-image: url("/wwwroot/assets/img/flags/na.svg")
+}
+
+.flag-country-nc {
+    background-image: url("/wwwroot/assets/img/flags/nc.svg")
+}
+
+.flag-country-ne {
+    background-image: url("/wwwroot/assets/img/flags/ne.svg")
+}
+
+.flag-country-nf {
+    background-image: url("/wwwroot/assets/img/flags/nf.svg")
+}
+
+.flag-country-ng {
+    background-image: url("/wwwroot/assets/img/flags/ng.svg")
+}
+
+.flag-country-ni {
+    background-image: url("/wwwroot/assets/img/flags/ni.svg")
+}
+
+.flag-country-nl {
+    background-image: url("/wwwroot/assets/img/flags/nl.svg")
+}
+
+.flag-country-no {
+    background-image: url("/wwwroot/assets/img/flags/no.svg")
+}
+
+.flag-country-np {
+    background-image: url("/wwwroot/assets/img/flags/np.svg")
+}
+
+.flag-country-nr {
+    background-image: url("/wwwroot/assets/img/flags/nr.svg")
+}
+
+.flag-country-nu {
+    background-image: url("/wwwroot/assets/img/flags/nu.svg")
+}
+
+.flag-country-nz {
+    background-image: url("/wwwroot/assets/img/flags/nz.svg")
+}
+
+.flag-country-om {
+    background-image: url("/wwwroot/assets/img/flags/om.svg")
+}
+
+.flag-country-pa {
+    background-image: url("/wwwroot/assets/img/flags/pa.svg")
+}
+
+.flag-country-pe {
+    background-image: url("/wwwroot/assets/img/flags/pe.svg")
+}
+
+.flag-country-pf {
+    background-image: url("/wwwroot/assets/img/flags/pf.svg")
+}
+
+.flag-country-pg {
+    background-image: url("/wwwroot/assets/img/flags/pg.svg")
+}
+
+.flag-country-ph {
+    background-image: url("/wwwroot/assets/img/flags/ph.svg")
+}
+
+.flag-country-pk {
+    background-image: url("/wwwroot/assets/img/flags/pk.svg")
+}
+
+.flag-country-pl {
+    background-image: url("/wwwroot/assets/img/flags/pl.svg")
+}
+
+.flag-country-pm {
+    background-image: url("/wwwroot/assets/img/flags/pm.svg")
+}
+
+.flag-country-pn {
+    background-image: url("/wwwroot/assets/img/flags/pn.svg")
+}
+
+.flag-country-pr {
+    background-image: url("/wwwroot/assets/img/flags/pr.svg")
+}
+
+.flag-country-ps {
+    background-image: url("/wwwroot/assets/img/flags/ps.svg")
+}
+
+.flag-country-pt {
+    background-image: url("/wwwroot/assets/img/flags/pt.svg")
+}
+
+.flag-country-pw {
+    background-image: url("/wwwroot/assets/img/flags/pw.svg")
+}
+
+.flag-country-py {
+    background-image: url("/wwwroot/assets/img/flags/py.svg")
+}
+
+.flag-country-qa {
+    background-image: url("/wwwroot/assets/img/flags/qa.svg")
+}
+
+.flag-country-rainbow {
+    background-image: url("/wwwroot/assets/img/flags/rainbow.svg")
+}
+
+.flag-country-re {
+    background-image: url("/wwwroot/assets/img/flags/re.svg")
+}
+
+.flag-country-ro {
+    background-image: url("/wwwroot/assets/img/flags/ro.svg")
+}
+
+.flag-country-rs {
+    background-image: url("/wwwroot/assets/img/flags/rs.svg")
+}
+
+.flag-country-ru {
+    background-image: url("/wwwroot/assets/img/flags/ru.svg")
+}
+
+.flag-country-rw {
+    background-image: url("/wwwroot/assets/img/flags/rw.svg")
+}
+
+.flag-country-sa {
+    background-image: url("/wwwroot/assets/img/flags/sa.svg")
+}
+
+.flag-country-sb {
+    background-image: url("/wwwroot/assets/img/flags/sb.svg")
+}
+
+.flag-country-sc {
+    background-image: url("/wwwroot/assets/img/flags/sc.svg")
+}
+
+.flag-country-sd {
+    background-image: url("/wwwroot/assets/img/flags/sd.svg")
+}
+
+.flag-country-se {
+    background-image: url("/wwwroot/assets/img/flags/se.svg")
+}
+
+.flag-country-sg {
+    background-image: url("/wwwroot/assets/img/flags/sg.svg")
+}
+
+.flag-country-sh {
+    background-image: url("/wwwroot/assets/img/flags/sh.svg")
+}
+
+.flag-country-si {
+    background-image: url("/wwwroot/assets/img/flags/si.svg")
+}
+
+.flag-country-sj {
+    background-image: url("/wwwroot/assets/img/flags/sj.svg")
+}
+
+.flag-country-sk {
+    background-image: url("/wwwroot/assets/img/flags/sk.svg")
+}
+
+.flag-country-sl {
+    background-image: url("/wwwroot/assets/img/flags/sl.svg")
+}
+
+.flag-country-sm {
+    background-image: url("/wwwroot/assets/img/flags/sm.svg")
+}
+
+.flag-country-sn {
+    background-image: url("/wwwroot/assets/img/flags/sn.svg")
+}
+
+.flag-country-so {
+    background-image: url("/wwwroot/assets/img/flags/so.svg")
+}
+
+.flag-country-sr {
+    background-image: url("/wwwroot/assets/img/flags/sr.svg")
+}
+
+.flag-country-ss {
+    background-image: url("/wwwroot/assets/img/flags/ss.svg")
+}
+
+.flag-country-st {
+    background-image: url("/wwwroot/assets/img/flags/st.svg")
+}
+
+.flag-country-sv {
+    background-image: url("/wwwroot/assets/img/flags/sv.svg")
+}
+
+.flag-country-sx {
+    background-image: url("/wwwroot/assets/img/flags/sx.svg")
+}
+
+.flag-country-sy {
+    background-image: url("/wwwroot/assets/img/flags/sy.svg")
+}
+
+.flag-country-sz {
+    background-image: url("/wwwroot/assets/img/flags/sz.svg")
+}
+
+.flag-country-tc {
+    background-image: url("/wwwroot/assets/img/flags/tc.svg")
+}
+
+.flag-country-td {
+    background-image: url("/wwwroot/assets/img/flags/td.svg")
+}
+
+.flag-country-tf {
+    background-image: url("/wwwroot/assets/img/flags/tf.svg")
+}
+
+.flag-country-tg {
+    background-image: url("/wwwroot/assets/img/flags/tg.svg")
+}
+
+.flag-country-th {
+    background-image: url("/wwwroot/assets/img/flags/th.svg")
+}
+
+.flag-country-tj {
+    background-image: url("/wwwroot/assets/img/flags/tj.svg")
+}
+
+.flag-country-tk {
+    background-image: url("/wwwroot/assets/img/flags/tk.svg")
+}
+
+.flag-country-tl {
+    background-image: url("/wwwroot/assets/img/flags/tl.svg")
+}
+
+.flag-country-tm {
+    background-image: url("/wwwroot/assets/img/flags/tm.svg")
+}
+
+.flag-country-tn {
+    background-image: url("/wwwroot/assets/img/flags/tn.svg")
+}
+
+.flag-country-to {
+    background-image: url("/wwwroot/assets/img/flags/to.svg")
+}
+
+.flag-country-tr {
+    background-image: url("/wwwroot/assets/img/flags/tr.svg")
+}
+
+.flag-country-tt {
+    background-image: url("/wwwroot/assets/img/flags/tt.svg")
+}
+
+.flag-country-tv {
+    background-image: url("/wwwroot/assets/img/flags/tv.svg")
+}
+
+.flag-country-tw {
+    background-image: url("/wwwroot/assets/img/flags/tw.svg")
+}
+
+.flag-country-tz {
+    background-image: url("/wwwroot/assets/img/flags/tz.svg")
+}
+
+.flag-country-ua {
+    background-image: url("/wwwroot/assets/img/flags/ua.svg")
+}
+
+.flag-country-ug {
+    background-image: url("/wwwroot/assets/img/flags/ug.svg")
+}
+
+.flag-country-um {
+    background-image: url("/wwwroot/assets/img/flags/um.svg")
+}
+
+.flag-country-unasur {
+    background-image: url("/wwwroot/assets/img/flags/unasur.svg")
+}
+
+.flag-country-us {
+    background-image: url("/wwwroot/assets/img/flags/us.svg")
+}
+
+.flag-country-uy {
+    background-image: url("/wwwroot/assets/img/flags/uy.svg")
+}
+
+.flag-country-uz {
+    background-image: url("/wwwroot/assets/img/flags/uz.svg")
+}
+
+.flag-country-va {
+    background-image: url("/wwwroot/assets/img/flags/va.svg")
+}
+
+.flag-country-vc {
+    background-image: url("/wwwroot/assets/img/flags/vc.svg")
+}
+
+.flag-country-ve {
+    background-image: url("/wwwroot/assets/img/flags/ve.svg")
+}
+
+.flag-country-vg {
+    background-image: url("/wwwroot/assets/img/flags/vg.svg")
+}
+
+.flag-country-vi {
+    background-image: url("/wwwroot/assets/img/flags/vi.svg")
+}
+
+.flag-country-vn {
+    background-image: url("/wwwroot/assets/img/flags/vn.svg")
+}
+
+.flag-country-vu {
+    background-image: url("/wwwroot/assets/img/flags/vu.svg")
+}
+
+.flag-country-wf {
+    background-image: url("/wwwroot/assets/img/flags/wf.svg")
+}
+
+.flag-country-ws {
+    background-image: url("/wwwroot/assets/img/flags/ws.svg")
+}
+
+.flag-country-ye {
+    background-image: url("/wwwroot/assets/img/flags/ye.svg")
+}
+
+.flag-country-za {
+    background-image: url("/wwwroot/assets/img/flags/za.svg")
+}
+
+.flag-country-zm {
+    background-image: url("/wwwroot/assets/img/flags/zm.svg")
+}
+
+.flag-country-zw {
+    background-image: url("/wwwroot/assets/img/flags/zw.svg")
+}
+
+.flag-xxs {
+    height: 1rem
+}
+
+.flag-xs {
+    height: 1.25rem
+}
+
+.flag-sm {
+    height: 2rem
+}
+
+.flag-md {
+    height: 2.5rem
+}
+
+.flag-lg {
+    height: 3rem
+}
+
+.flag-xl {
+    height: 5rem
+}
+
+.flag-2xl {
+    height: 7rem
+}

@@ -1,0 +1,114 @@
+@page
+@model Admin.Pages.Users.IndexModel
+@{
+    ViewData["Title"] = "Kullanicilar";
+}
+
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <h2 class="page-title">Kullanici Yonetimi</h2>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="container-xl">
+    @if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+    {
+      <div class="alert alert-success" role="alert">@Model.SuccessMessage</div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+      <div class="alert alert-danger" role="alert">
+        <div>@Model.ErrorMessage</div>
+        @if (Model.Errors.Count > 0)
+        {
+          <ul class="mb-0 mt-2">
+            @foreach (var error in Model.Errors)
+            {
+              <li>@error.Code: @error.Message</li>
+            }
+          </ul>
+        }
+      </div>
+    }
+
+    @if (Model.CanCreate)
+    {
+      <div class="card mb-3">
+        <div class="card-header">
+          <h3 class="card-title">Yeni Kullanici</h3>
+        </div>
+        <div class="card-body">
+          <form method="post" asp-page-handler="Create">
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label class="form-label" asp-for="CreateInput.Name">Ad Soyad</label>
+                <input class="form-control" asp-for="CreateInput.Name" />
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label" asp-for="CreateInput.Email">E-posta</label>
+                <input class="form-control" asp-for="CreateInput.Email" />
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label" asp-for="CreateInput.Phone">Telefon</label>
+                <input class="form-control" asp-for="CreateInput.Phone" />
+              </div>
+              <div class="col-md-1 d-flex align-items-end mb-3">
+                <button type="submit" class="btn btn-primary w-100">Ekle</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    }
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Kullanici Listesi</h3>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>Ad Soyad</th>
+              <th>E-posta</th>
+              <th>Telefon</th>
+              <th>Guncelleme</th>
+              <th class="text-end">Islem</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (Model.Users.Count == 0)
+            {
+              <tr>
+                <td colspan="5" class="text-secondary">Kayit bulunamadi.</td>
+              </tr>
+            }
+            @foreach (var user in Model.Users)
+            {
+              <tr>
+                <td>@user.Name</td>
+                <td>@user.Email</td>
+                <td>@(string.IsNullOrWhiteSpace(user.Phone) ? "-" : user.Phone)</td>
+                <td>@user.UpdatedAt.LocalDateTime.ToString("g")</td>
+                <td class="text-end">
+                  @if (Model.CanUpdate)
+                  {
+                    <a class="btn btn-sm btn-outline-primary" asp-page="/Users/Edit" asp-route-id="@user.Id">Detay</a>
+                  }
+                  @if (Model.CanDelete)
+                  {
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@user.Id" class="d-inline">
+                      <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                    </form>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

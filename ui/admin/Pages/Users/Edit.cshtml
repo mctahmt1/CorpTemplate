@@ -1,0 +1,68 @@
+@page "{id:guid}"
+@model Admin.Pages.Users.EditModel
+@{
+    ViewData["Title"] = "Kullanici Detay";
+}
+
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <h2 class="page-title">Kullanici Detay</h2>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="container-xl">
+    @if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+    {
+      <div class="alert alert-success" role="alert">@Model.SuccessMessage</div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+      <div class="alert alert-danger" role="alert">
+        <div>@Model.ErrorMessage</div>
+        @if (Model.Errors.Count > 0)
+        {
+          <ul class="mb-0 mt-2">
+            @foreach (var error in Model.Errors)
+            {
+              <li>@error.Code: @error.Message</li>
+            }
+          </ul>
+        }
+      </div>
+    }
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Guncelle</h3>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          <input type="hidden" asp-for="Input.Id" />
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label" asp-for="Input.Name">Ad Soyad</label>
+              <input class="form-control" asp-for="Input.Name" />
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label" asp-for="Input.Email">E-posta</label>
+              <input class="form-control" asp-for="Input.Email" />
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label" asp-for="Input.Phone">Telefon</label>
+              <input class="form-control" asp-for="Input.Phone" />
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <a asp-page="/Users/Index" class="btn btn-secondary">Listeye Don</a>
+            @if (Model.CanUpdate)
+            {
+              <button type="submit" class="btn btn-primary">Kaydet</button>
+            }
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
