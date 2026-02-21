@@ -16,7 +16,6 @@ public sealed class AppDbContext : DbContext
     public DbSet<Permission> Permissions => Set<Permission>();
     public DbSet<UserRole> UserRoles => Set<UserRole>();
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
-    public DbSet<ManagedUser> ManagedUsers => Set<ManagedUser>();
     public DbSet<LocalizationSettings> LocalizationSettings => Set<LocalizationSettings>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -29,6 +28,5 @@ public sealed class AppDbContext : DbContext
         modelBuilder.Entity<RefreshToken>().HasQueryFilter(x => !x.User.IsDeleted);
         modelBuilder.Entity<PasswordResetToken>().HasQueryFilter(x => !x.User.IsDeleted);
         modelBuilder.Entity<UserRole>().HasQueryFilter(x => !x.User.IsDeleted);
-        modelBuilder.Entity<ManagedUser>().HasQueryFilter(x => !x.IsDeleted);
     }
 }

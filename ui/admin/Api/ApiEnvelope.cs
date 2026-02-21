@@ -14,4 +14,4 @@ public sealed class ApiEnvelope<T>
     public string? TraceId { get; set; }
 }
 
-public sealed record ApiEnvelopeError(string Code, string Message);
+public sealed record ApiEnvelopeError(string Code, string Message, string? Field = null);

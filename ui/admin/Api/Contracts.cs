@@ -39,19 +39,25 @@ public sealed class PagedResult<T>
 
 public sealed class LocalizationSettingsDto
 {
-    public Guid Id { get; set; }
-    public string DefaultCulture { get; set; } = string.Empty;
-    public IReadOnlyCollection<string> EnabledCultures { get; set; } = Array.Empty<string>();
-    public bool UseLanguagePrefixWhenMultiple { get; set; }
-    public string RowVersion { get; set; } = string.Empty;
+    public IReadOnlyCollection<string> SupportedCultures { get; set; } = Array.Empty<string>();
+    public LocalizationScopeSettingsDto Admin { get; set; } = new();
+    public LocalizationScopeSettingsDto Web { get; set; } = new();
 }
 
 public sealed class LocalizationSettingsUpdateResultDto
 {
+    public IReadOnlyCollection<string> SupportedCultures { get; set; } = Array.Empty<string>();
+    public LocalizationScopeSettingsDto Admin { get; set; } = new();
+    public LocalizationScopeSettingsDto Web { get; set; } = new();
+    public bool RestartRequired { get; set; }
+}
+
+public sealed class LocalizationScopeSettingsDto
+{
     public Guid Id { get; set; }
+    public string Scope { get; set; } = string.Empty;
     public string DefaultCulture { get; set; } = string.Empty;
     public IReadOnlyCollection<string> EnabledCultures { get; set; } = Array.Empty<string>();
     public bool UseLanguagePrefixWhenMultiple { get; set; }
     public string RowVersion { get; set; } = string.Empty;
-    public bool RestartRequired { get; set; }
 }

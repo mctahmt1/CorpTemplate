@@ -43,10 +43,18 @@ namespace CorpTemplate.Infrastructure.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<string>("Scope")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<bool>("UseLanguagePrefixWhenMultiple")
                         .HasColumnType("bit");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Scope")
+                        .IsUnique();
 
                     b.ToTable("LocalizationSettings", (string)null);
 
@@ -57,47 +65,18 @@ namespace CorpTemplate.Infrastructure.Migrations
                             DefaultCulture = "tr-TR",
                             EnabledCultures = "[\"tr-TR\"]",
                             RowVersion = new byte[0],
+                            Scope = "Web",
                             UseLanguagePrefixWhenMultiple = true
+                        },
+                        new
+                        {
+                            Id = new Guid("bf5f4078-df6b-4f5f-9d2d-09f9e3a81e5f"),
+                            DefaultCulture = "tr-TR",
+                            EnabledCultures = "[\"tr-TR\",\"en-US\"]",
+                            RowVersion = new byte[0],
+                            Scope = "Admin",
+                            UseLanguagePrefixWhenMultiple = false
                         });
-                });
-
-            modelBuilder.Entity("CorpTemplate.Domain.Entities.ManagedUser", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(120)
-                        .HasColumnType("nvarchar(120)");
-
-                    b.Property<string>("Phone")
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
-
-                    b.Property<DateTimeOffset>("UpdatedAt")
-                        .HasColumnType("datetimeoffset");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Email")
-                        .IsUnique()
-                        .HasDatabaseName("IX_ManagedUsers_Email")
-                        .HasFilter("[IsDeleted] = 0");
-
-                    b.ToTable("ManagedUsers", (string)null);
                 });
 
             modelBuilder.Entity("CorpTemplate.Domain.Entities.PasswordResetToken", b =>

@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace CorpTemplate.Api.Controllers;
 
 [ApiController]
-[Authorize(Policy = Policies.SettingsUpdate)]
+[Authorize]
 [Route("api/admin/settings/localization")]
 public sealed class AdminLocalizationSettingsController : ControllerBase
 {
@@ -25,6 +25,7 @@ public sealed class AdminLocalizationSettingsController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize(Policy = Policies.UsersRead)]
     [ProducesResponseType(typeof(ApiResponse<LocalizationSettingsDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> Get([FromQuery] GetLocalizationSettingsQuery query, CancellationToken cancellationToken)
     {
@@ -35,6 +36,7 @@ public sealed class AdminLocalizationSettingsController : ControllerBase
     }
 
     [HttpPut]
+    [Authorize(Policy = Policies.SettingsUpdate)]
     [ProducesResponseType(typeof(ApiResponse<LocalizationSettingsUpdateResultDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> Update(
         [FromBody] UpdateLocalizationSettingsCommand command,

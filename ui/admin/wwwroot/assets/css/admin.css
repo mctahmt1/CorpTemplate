@@ -144,7 +144,8 @@
     --mct-form-valid-color: #2fb344;
     --mct-form-valid-border-color: #2fb344;
     --mct-form-invalid-color: #d63939;
-    --mct-form-invalid-border-color: #d63939
+    --mct-form-invalid-border-color: #d63939;
+    --logo:#1e293b;
 }
 
 [data-bs-theme=dark],body[data-bs-theme=dark] [data-bs-theme=light] {
@@ -200,7 +201,8 @@
     --mct-form-valid-color: rgb(130.2, 209.4, 142.8);
     --mct-form-valid-border-color: rgb(130.2, 209.4, 142.8);
     --mct-form-invalid-color: rgb(230.4, 136.2, 136.2);
-    --mct-form-invalid-border-color: rgb(230.4, 136.2, 136.2)
+    --mct-form-invalid-border-color: rgb(230.4, 136.2, 136.2);
+    --logo:#ffffff;
 }
 
 *,::after,::before {
@@ -277,6 +279,16 @@ abbr[title] {
     cursor: help;
     -webkit-text-decoration-skip-ink: none;
     text-decoration-skip-ink: none
+}
+
+.logo-mask{
+  display:inline-block;
+  width: 140px;         /* 110 biraz küçük kalır */
+  height: 36px;         /* navbar’da daha güzel */
+  background: var(--logo);
+
+  -webkit-mask: url("/assets/img/logo/mct-logo.svg") no-repeat center / auto 100%;
+  mask: url("/assets/img/logo/mct-logo.svg") no-repeat center / auto 100%;
 }
 
 address {

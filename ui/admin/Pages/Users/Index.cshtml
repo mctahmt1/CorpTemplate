@@ -1,114 +1,592 @@
-@page
+﻿@page
+@using Admin.Localization
+@using Microsoft.Extensions.Localization
 @model Admin.Pages.Users.IndexModel
+@inject IStringLocalizer<SharedResource> L
 @{
-    ViewData["Title"] = "Kullanicilar";
+    ViewData["Title"] = L["Users.PageTitle"];
 }
 
 <div class="page-header d-print-none">
   <div class="container-xl">
-    <h2 class="page-title">Kullanici Yonetimi</h2>
+    <div class="d-flex justify-content-between align-items-center">
+      <h2 class="page-title mb-0">@L["Users.ManagementTitle"]</h2>
+      @if (Model.CanCreate)
+      {
+        <button id="open-create-user-modal" type="button" class="btn btn-primary">@L["Users.Add"]</button>
+      }
+    </div>
   </div>
 </div>
 
 <div class="page-body">
   <div class="container-xl">
-    @if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
-    {
-      <div class="alert alert-success" role="alert">@Model.SuccessMessage</div>
-    }
-
-    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
-    {
-      <div class="alert alert-danger" role="alert">
-        <div>@Model.ErrorMessage</div>
-        @if (Model.Errors.Count > 0)
-        {
-          <ul class="mb-0 mt-2">
-            @foreach (var error in Model.Errors)
-            {
-              <li>@error.Code: @error.Message</li>
-            }
-          </ul>
-        }
-      </div>
-    }
-
-    @if (Model.CanCreate)
-    {
-      <div class="card mb-3">
-        <div class="card-header">
-          <h3 class="card-title">Yeni Kullanici</h3>
-        </div>
-        <div class="card-body">
-          <form method="post" asp-page-handler="Create">
-            <div class="row">
-              <div class="col-md-4 mb-3">
-                <label class="form-label" asp-for="CreateInput.Name">Ad Soyad</label>
-                <input class="form-control" asp-for="CreateInput.Name" />
-              </div>
-              <div class="col-md-4 mb-3">
-                <label class="form-label" asp-for="CreateInput.Email">E-posta</label>
-                <input class="form-control" asp-for="CreateInput.Email" />
-              </div>
-              <div class="col-md-3 mb-3">
-                <label class="form-label" asp-for="CreateInput.Phone">Telefon</label>
-                <input class="form-control" asp-for="CreateInput.Phone" />
-              </div>
-              <div class="col-md-1 d-flex align-items-end mb-3">
-                <button type="submit" class="btn btn-primary w-100">Ekle</button>
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-    }
-
-    <div class="card">
-      <div class="card-header">
-        <h3 class="card-title">Kullanici Listesi</h3>
-      </div>
-      <div class="table-responsive">
-        <table class="table table-vcenter card-table">
-          <thead>
-            <tr>
-              <th>Ad Soyad</th>
-              <th>E-posta</th>
-              <th>Telefon</th>
-              <th>Guncelleme</th>
-              <th class="text-end">Islem</th>
-            </tr>
-          </thead>
-          <tbody>
-            @if (Model.Users.Count == 0)
-            {
-              <tr>
-                <td colspan="5" class="text-secondary">Kayit bulunamadi.</td>
-              </tr>
-            }
-            @foreach (var user in Model.Users)
-            {
-              <tr>
-                <td>@user.Name</td>
-                <td>@user.Email</td>
-                <td>@(string.IsNullOrWhiteSpace(user.Phone) ? "-" : user.Phone)</td>
-                <td>@user.UpdatedAt.LocalDateTime.ToString("g")</td>
-                <td class="text-end">
-                  @if (Model.CanUpdate)
-                  {
-                    <a class="btn btn-sm btn-outline-primary" asp-page="/Users/Edit" asp-route-id="@user.Id">Detay</a>
-                  }
-                  @if (Model.CanDelete)
-                  {
-                    <form method="post" asp-page-handler="Delete" asp-route-id="@user.Id" class="d-inline">
-                      <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
-                    </form>
-                  }
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
+    @Html.AntiForgeryToken()
+    <div id="users-table-container">
+      <partial name="_UsersTable" model="Model" />
     </div>
   </div>
 </div>
+
+@section Scripts {
+  <script>
+    (function () {
+      const $tableContainer = $('#users-table-container');
+      const roles = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AvailableRoles));
+      const antiForgeryToken = $('input[name="__RequestVerificationToken"]').first().val();
+      const bootstrapApi = window.bootstrap || (window.mctadmin && window.mctadmin.bootstrap);
+
+      const t = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new
+      {
+        modalCreateTitle = L["Users.Modal.CreateTitle"].Value,
+        modalUpdateTitle = L["Users.Modal.UpdateTitle"].Value,
+        modalCloseAria = L["Users.Modal.CloseAria"].Value,
+        modalDisplayNameLabel = L["Users.Modal.DisplayNameLabel"].Value,
+        modalDisplayNamePlaceholder = L["Users.Modal.DisplayNamePlaceholder"].Value,
+        modalRoleTypeLabel = L["Users.Modal.RoleTypeLabel"].Value,
+        modalRoleUserDescription = L["Users.Modal.RoleUserDescription"].Value,
+        modalRoleAdminDescription = L["Users.Modal.RoleAdminDescription"].Value,
+        modalEmailLabel = L["Users.Modal.EmailLabel"].Value,
+        modalEmailPlaceholder = L["Users.Modal.EmailPlaceholder"].Value,
+        modalPasswordCreateLabel = L["Users.Modal.PasswordCreateLabel"].Value,
+        modalPasswordUpdateLabel = L["Users.Modal.PasswordUpdateLabel"].Value,
+        modalPasswordPlaceholder = L["Users.Modal.PasswordPlaceholder"].Value,
+        modalCancel = L["Users.Modal.Cancel"].Value,
+        modalCreate = L["Users.Modal.Create"].Value,
+        modalSave = L["Users.Modal.Save"].Value,
+        createSuccess = L["Users.Message.CreateSuccess"].Value,
+        updateSuccess = L["Users.Message.UpdateSuccess"].Value,
+        operationFailed = L["Common.OperationFailed"].Value,
+        unexpectedError = L["Common.UnexpectedError"].Value,
+        userFetchFailed = L["Users.Message.FetchFailed"].Value,
+        deleteConfirm = L["Users.Message.DeleteConfirm"].Value,
+        deleteFailed = L["Users.Message.DeleteFailed"].Value,
+        deleteError = L["Users.Message.DeleteError"].Value,
+        bulkDeleteFailed = L["Users.Message.BulkDeleteFailed"].Value,
+        bulkDeleteError = L["Users.Message.BulkDeleteError"].Value,
+        bulkDeleteTitle = L["Users.BulkDelete.Title"].Value,
+        bulkDeleteDescription = L["Users.BulkDelete.Description"].Value,
+        bulkDeleteConfirm = L["Users.BulkDelete.Confirm"].Value,
+        bulkDeleteCancel = L["Users.BulkDelete.Cancel"].Value,
+        resultSuccessTitle = L["Settings.Localization.Result.SuccessTitle"].Value,
+        resultErrorTitle = L["Settings.Localization.Result.ErrorTitle"].Value,
+        resultCloseButton = L["Settings.Localization.Result.CloseButton"].Value,
+        actionEdit = L["Users.Action.Edit"].Value,
+        actionDelete = L["Users.Action.Delete"].Value
+      }));
+
+      const state = {
+        page: @Model.Page,
+        pageSize: @Model.PageSize,
+        search: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Search ?? string.Empty)),
+        sort: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Sort ?? string.Empty))
+      };
+
+      function escapeHtml(text) {
+        return $('<div>').text(text ?? '').html();
+      }
+
+      function normalizeFieldName(field) {
+        if (!field) {
+          return '';
+        }
+        const value = field.toString().trim();
+        if (!value) {
+          return '';
+        }
+        return value.split('.').pop();
+      }
+
+      function toErrorDetails(errors) {
+        return (errors || [])
+          .map(function (err) {
+            if (!err) {
+              return '';
+            }
+
+            if (err.code) {
+              return `${err.code}: ${err.message || ''}`.trim();
+            }
+
+            return (err.message || '').trim();
+          })
+          .filter(function (x) { return !!x; });
+      }
+
+      function hideModalWithFallback(modalElement) {
+        if (bootstrapApi && bootstrapApi.Modal) {
+          const modalInstance = bootstrapApi.Modal.getInstance(modalElement);
+          if (modalInstance) {
+            modalInstance.hide();
+          }
+        }
+
+        modalElement.classList.remove('show');
+        modalElement.style.display = 'none';
+        modalElement.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        $('.modal-backdrop').remove();
+      }
+
+      function showModalWithFallback(modalElement) {
+        if (bootstrapApi && bootstrapApi.Modal) {
+          const modal = new bootstrapApi.Modal(modalElement);
+          modal.show();
+          return;
+        }
+
+        modalElement.classList.add('show');
+        modalElement.style.display = 'block';
+        modalElement.removeAttribute('aria-hidden');
+        document.body.classList.add('modal-open');
+        $('body').append('<div class="modal-backdrop fade show"></div>');
+      }
+
+      function buildModalHtml(mode, user) {
+        const isUpdate = mode === 'update';
+        const hasAdminRole = roles.some(r => (r || '').toLowerCase() === 'admin');
+        const selectedRole = ((user && user.role) ? user.role : 'User').toString();
+        const isActive = user ? user.isActive !== false : true;
+        const displayName = user && user.displayName ? escapeHtml(user.displayName) : '';
+        const email = user && user.email ? escapeHtml(user.email) : '';
+        const userChecked = selectedRole.toLowerCase() === 'user' ? 'checked' : '';
+        const adminChecked = selectedRole.toLowerCase() === 'admin' ? 'checked' : '';
+
+        return `
+<div class="modal modal-blur fade" id="create-user-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">${isUpdate ? t.modalUpdateTitle : t.modalCreateTitle}</h5>
+        <button type="button" class="btn-close" data-close-create-user-modal="true" aria-label="${t.modalCloseAria}"></button>
+      </div>
+      <div class="modal-body">
+        <div id="create-user-general-message" class="alert d-none" role="alert"></div>
+        <form id="create-user-form" novalidate>
+          <input type="hidden" id="create-user-id" value="${isUpdate && user ? user.id : ''}" />
+          <input type="hidden" id="create-user-is-active" value="${isActive ? 'true' : 'false'}" />
+          <div class="mb-3">
+            <label class="form-label" for="create-user-display-name">${t.modalDisplayNameLabel}</label>
+            <input id="create-user-display-name" name="displayName" class="form-control" placeholder="${t.modalDisplayNamePlaceholder}" value="${displayName}" />
+            <div data-field-error="DisplayName" class="invalid-feedback d-block"></div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">${t.modalRoleTypeLabel}</label>
+            <div class="form-selectgroup-boxes row mb-1">
+              <div class="col-lg-6">
+                <label class="form-selectgroup-item">
+                  <input type="radio" name="role" value="User" class="form-selectgroup-input" ${userChecked}>
+                  <span class="form-selectgroup-label d-flex align-items-center p-3">
+                    <span class="me-3"><span class="form-selectgroup-check"></span></span>
+                    <span class="form-selectgroup-label-content">
+                      <span class="form-selectgroup-title strong mb-1">User</span>
+                      <span class="d-block text-secondary">${t.modalRoleUserDescription}</span>
+                    </span>
+                  </span>
+                </label>
+              </div>
+              <div class="col-lg-6">
+                <label class="form-selectgroup-item">
+                  <input type="radio" name="role" value="Admin" class="form-selectgroup-input" ${adminChecked} ${hasAdminRole ? '' : 'disabled'}>
+                  <span class="form-selectgroup-label d-flex align-items-center p-3">
+                    <span class="me-3"><span class="form-selectgroup-check"></span></span>
+                    <span class="form-selectgroup-label-content">
+                      <span class="form-selectgroup-title strong mb-1">Admin</span>
+                      <span class="d-block text-secondary">${t.modalRoleAdminDescription}</span>
+                    </span>
+                  </span>
+                </label>
+              </div>
+            </div>
+            <div data-field-error="Role" class="invalid-feedback d-block"></div>
+          </div>
+
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label class="form-label" for="create-user-email">${t.modalEmailLabel}</label>
+                <input id="create-user-email" name="email" class="form-control" placeholder="${t.modalEmailPlaceholder}" value="${email}" />
+                <div data-field-error="Email" class="invalid-feedback d-block"></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="mb-3">
+                <label class="form-label" for="create-user-password">${isUpdate ? t.modalPasswordUpdateLabel : t.modalPasswordCreateLabel}</label>
+                <input id="create-user-password" name="password" type="password" class="form-control" placeholder="${t.modalPasswordPlaceholder}" />
+                <div data-field-error="Password" class="invalid-feedback d-block"></div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-link link-secondary" data-close-create-user-modal="true">${t.modalCancel}</button>
+        <button type="button" id="submit-create-user" class="btn btn-primary ms-auto">${isUpdate ? t.modalSave : t.modalCreate}</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+      }
+
+      function clearErrors() {
+        $('[data-field-error]').text('');
+        $('#create-user-general-message').addClass('d-none').removeClass('alert-danger alert-success').text('');
+      }
+
+      function showResultModal(type, message, details, onClose) {
+        const feedback = window.AdminUiFeedback || window.AdminListCommon;
+        if (feedback && typeof feedback.openResultModal === 'function') {
+          feedback.openResultModal({
+            type: type,
+            title: type === 'success' ? t.resultSuccessTitle : t.resultErrorTitle,
+            message: message,
+            details: details || [],
+            closeText: t.resultCloseButton,
+            onClose: onClose
+          });
+          return;
+        }
+
+        const modalId = `users-result-fallback-${Date.now()}`;
+        const statusClass = type === 'success' ? 'bg-success' : 'bg-danger';
+        const iconClass = type === 'success' ? 'text-green' : 'text-danger';
+        const iconPaths = type === 'success'
+          ? '<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M9 12l2 2l4 -4"></path>'
+          : '<path d="M12 9v4"></path><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"></path><path d="M12 16h.01"></path>';
+        const safeTitle = escapeHtml(type === 'success' ? t.resultSuccessTitle : t.resultErrorTitle);
+        const safeMessage = escapeHtml(message || '');
+        const detailHtml = (details || []).map(function (x) { return `<li>${escapeHtml(x)}</li>`; }).join('');
+        const safeClose = escapeHtml(t.resultCloseButton);
+
+        const html = `
+<div class="modal modal-blur fade" id="${modalId}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <button type="button" class="btn-close" data-fallback-close="true" aria-label="${safeClose}"></button>
+      <div class="modal-status ${statusClass}"></div>
+      <div class="modal-body text-center py-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon mb-2 ${iconClass} icon-lg">${iconPaths}</svg>
+        <h3>${safeTitle}</h3>
+        <div class="text-secondary">${safeMessage}</div>
+        ${detailHtml ? `<ul class="text-start mb-0 mt-2">${detailHtml}</ul>` : ''}
+      </div>
+      <div class="modal-footer">
+        <div class="w-100">
+          <button type="button" class="btn btn-primary w-100" data-fallback-close="true">${safeClose}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+        $('body').append(html);
+        const modalElement = document.getElementById(modalId);
+        showModalWithFallback(modalElement);
+
+        $(document).off('click', `[data-fallback-close="true"]`).on('click', `[data-fallback-close="true"]`, function () {
+          hideModalWithFallback(modalElement);
+          $(`#${modalId}`).remove();
+          if (typeof onClose === 'function') {
+            onClose();
+          }
+        });
+
+        if (typeof onClose === 'function') {
+          $(modalElement).on('hidden.bs.modal', function () {
+            if (typeof onClose === 'function') {
+              onClose();
+            }
+          });
+        }
+      }
+
+      function showGeneralMessage(message, isSuccess) {
+        $('#create-user-general-message')
+          .removeClass('d-none alert-danger alert-success')
+          .addClass(isSuccess ? 'alert-success' : 'alert-danger')
+          .text(message || '');
+      }
+
+      function renderFieldErrors(errors) {
+        (errors || []).forEach(function (err) {
+          const field = normalizeFieldName(err.field);
+          if (field) {
+            $(`[data-field-error="${field}"]`).text(err.message || '');
+          }
+        });
+      }
+
+      function refreshUsersTable() {
+        $.ajax({
+          url: '@Url.Page("/Users/Index", "Table")',
+          type: 'GET',
+          data: {
+            page: state.page,
+            pageSize: state.pageSize,
+            sort: state.sort,
+            search: state.search
+          }
+        }).done(function (html) {
+          $tableContainer.html(html);
+          if (window.AdminListCommon) {
+            window.AdminListCommon.updateBulkDeleteState('users');
+          }
+        });
+      }
+
+      function createUser() {
+        clearErrors();
+
+        const payload = {
+          displayName: $('#create-user-display-name').val() || '',
+          email: $('#create-user-email').val() || '',
+          password: $('#create-user-password').val() || '',
+          role: $('input[name="role"]:checked').val() || 'User'
+        };
+
+        $.ajax({
+          url: '@Url.Page("/Users/Index", "CreateAjax")',
+          type: 'POST',
+          headers: {
+            RequestVerificationToken: antiForgeryToken
+          },
+          contentType: 'application/json; charset=utf-8',
+          dataType: 'json',
+          data: JSON.stringify(payload)
+        }).done(function (result) {
+          if (!result || !result.success) {
+            showGeneralMessage(result?.message || t.operationFailed, false);
+            renderFieldErrors(result?.errors || []);
+            const hasFieldError = (result?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+            if (!hasFieldError) {
+              showResultModal('error', result?.message || t.operationFailed, toErrorDetails(result?.errors));
+            }
+            return;
+          }
+
+          const successMessage = result.message || t.createSuccess;
+          refreshUsersTable();
+          const modalElement = document.getElementById('create-user-modal');
+          if (modalElement) {
+            hideModalWithFallback(modalElement);
+          }
+          showResultModal('success', successMessage);
+        }).fail(function (xhr) {
+          const response = xhr.responseJSON;
+          showGeneralMessage(response?.message || t.unexpectedError, false);
+          renderFieldErrors(response?.errors || []);
+          const hasFieldError = (response?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+          if (!hasFieldError) {
+            showResultModal('error', response?.message || t.unexpectedError, toErrorDetails(response?.errors));
+          }
+        });
+      }
+
+      function updateUser() {
+        clearErrors();
+
+        const payload = {
+          id: $('#create-user-id').val(),
+          displayName: $('#create-user-display-name').val() || '',
+          email: $('#create-user-email').val() || '',
+          password: $('#create-user-password').val() || '',
+          role: $('input[name="role"]:checked').val() || 'User',
+          isActive: ($('#create-user-is-active').val() || 'true').toString().toLowerCase() === 'true'
+        };
+
+        $.ajax({
+          url: '@Url.Page("/Users/Index", "UpdateAjax")',
+          type: 'POST',
+          headers: {
+            RequestVerificationToken: antiForgeryToken
+          },
+          contentType: 'application/json; charset=utf-8',
+          dataType: 'json',
+          data: JSON.stringify(payload)
+        }).done(function (result) {
+          if (!result || !result.success) {
+            showGeneralMessage(result?.message || t.operationFailed, false);
+            renderFieldErrors(result?.errors || []);
+            const hasFieldError = (result?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+            if (!hasFieldError) {
+              showResultModal('error', result?.message || t.operationFailed, toErrorDetails(result?.errors));
+            }
+            return;
+          }
+
+          const successMessage = result.message || t.updateSuccess;
+          refreshUsersTable();
+          const modalElement = document.getElementById('create-user-modal');
+          if (modalElement) {
+            hideModalWithFallback(modalElement);
+          }
+          showResultModal('success', successMessage);
+        }).fail(function (xhr) {
+          const response = xhr.responseJSON;
+          showGeneralMessage(response?.message || t.unexpectedError, false);
+          renderFieldErrors(response?.errors || []);
+          const hasFieldError = (response?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+          if (!hasFieldError) {
+            showResultModal('error', response?.message || t.unexpectedError, toErrorDetails(response?.errors));
+          }
+        });
+      }
+
+      function openUserModal(mode, user) {
+        $('#create-user-modal').remove();
+        $('.modal-backdrop').remove();
+        $('body').append(buildModalHtml(mode, user || null));
+
+        const modalElement = document.getElementById('create-user-modal');
+        modalElement.setAttribute('data-mode', mode);
+        showModalWithFallback(modalElement);
+
+        $(document).off('click', '#submit-create-user').on('click', '#submit-create-user', function () {
+          const currentMode = (modalElement.getAttribute('data-mode') || 'create').toLowerCase();
+          if (currentMode === 'update') {
+            updateUser();
+            return;
+          }
+
+          createUser();
+        });
+
+        $(document).off('click', '[data-close-create-user-modal="true"]').on('click', '[data-close-create-user-modal="true"]', function () {
+          hideModalWithFallback(modalElement);
+        });
+      }
+
+      function deleteUser(userId) {
+        $.ajax({
+          url: '@Url.Page("/Users/Index", "DeleteAjax")',
+          type: 'POST',
+          headers: {
+            RequestVerificationToken: antiForgeryToken
+          },
+          contentType: 'application/json; charset=utf-8',
+          dataType: 'json',
+          data: JSON.stringify({ id: userId })
+        }).done(function (result) {
+          if (!result || !result.success) {
+            showResultModal('error', result?.message || t.deleteFailed, toErrorDetails(result?.errors));
+            return;
+          }
+
+          refreshUsersTable();
+          showResultModal('success', result?.message || t.resultSuccessTitle);
+        }).fail(function (xhr) {
+          const response = xhr.responseJSON;
+          showResultModal('error', response?.message || t.deleteError, toErrorDetails(response?.errors));
+        });
+      }
+
+      function deleteSelectedUsers(ids) {
+        $.ajax({
+          url: '@Url.Page("/Users/Index", "DeleteSelectedAjax")',
+          type: 'POST',
+          headers: {
+            RequestVerificationToken: antiForgeryToken
+          },
+          contentType: 'application/json; charset=utf-8',
+          dataType: 'json',
+          data: JSON.stringify({ ids: ids || [] })
+        }).done(function (result) {
+          if (!result || !result.success) {
+            showResultModal('error', result?.message || t.bulkDeleteFailed, toErrorDetails(result?.errors));
+            return;
+          }
+
+          refreshUsersTable();
+          showResultModal('success', result?.message || t.resultSuccessTitle);
+        }).fail(function (xhr) {
+          const response = xhr.responseJSON;
+          showResultModal('error', response?.message || t.bulkDeleteError, toErrorDetails(response?.errors));
+        });
+      }
+
+      if (window.AdminListCommon) {
+        window.AdminListCommon.bindListInteractions({
+          prefix: 'users',
+          state: state,
+          refresh: refreshUsersTable
+        });
+      }
+
+      $('#open-create-user-modal').on('click', function () {
+        openUserModal('create');
+      });
+
+      $(document).on('click', '.js-user-edit', function () {
+        const userId = ($(this).data('user-id') || '').toString();
+        if (!userId) {
+          return;
+        }
+
+        $.ajax({
+          url: '@Url.Page("/Users/Index", "UserAjax")',
+          type: 'GET',
+          dataType: 'json',
+          data: { id: userId }
+        }).done(function (result) {
+          if (!result || !result.success || !result.data) {
+            showResultModal('error', result?.message || t.userFetchFailed, toErrorDetails(result?.errors));
+            return;
+          }
+
+          openUserModal('update', result.data);
+        }).fail(function (xhr) {
+          const response = xhr.responseJSON;
+          showResultModal('error', response?.message || t.userFetchFailed, toErrorDetails(response?.errors));
+        });
+      });
+
+      $(document).on('click', '.js-user-delete', function () {
+        const userId = ($(this).data('user-id') || '').toString();
+        if (!userId) {
+          return;
+        }
+
+        if (window.AdminListCommon && typeof window.AdminListCommon.openBulkDeleteConfirm === 'function') {
+          window.AdminListCommon.openBulkDeleteConfirm({
+            prefix: 'users-single',
+            count: 1,
+            title: t.deleteConfirm,
+            description: t.bulkDeleteDescription,
+            confirmText: t.bulkDeleteConfirm,
+            cancelText: t.bulkDeleteCancel,
+            onConfirm: function () {
+              deleteUser(userId);
+            }
+          });
+          return;
+        }
+
+        deleteUser(userId);
+      });
+
+      $(document).on('click', '#users-bulk-delete-btn', function () {
+        if (!window.AdminListCommon) {
+          return;
+        }
+
+        const selectedIds = window.AdminListCommon.getSelectedIds('users');
+        if (selectedIds.length === 0) {
+          return;
+        }
+
+        window.AdminListCommon.openBulkDeleteConfirm({
+          prefix: 'users',
+          count: selectedIds.length,
+          title: t.bulkDeleteTitle,
+          description: t.bulkDeleteDescription,
+          confirmText: t.bulkDeleteConfirm,
+          cancelText: t.bulkDeleteCancel,
+          onConfirm: function () {
+            deleteSelectedUsers(selectedIds);
+          }
+        });
+      });
+    })();
+  </script>
+}

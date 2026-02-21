@@ -1,0 +1,45 @@
+@using Admin.Localization
+@using Microsoft.Extensions.Localization
+@model Admin.ViewModels.Common.ListFooterVm
+@inject IStringLocalizer<SharedResource> L
+@{
+  var currentPage = Model.Page < 1 ? 1 : Model.Page;
+  var totalPages = Model.TotalPages < 1 ? 1 : Model.TotalPages;
+  var pageWindow = 2;
+  var startPage = Math.Max(1, currentPage - pageWindow);
+  var endPage = Math.Min(totalPages, currentPage + pageWindow);
+}
+
+<div class="card-footer">
+  <div class="row g-2 justify-content-center justify-content-sm-between">
+    <div class="col-auto d-flex align-items-center">
+      <p class="m-0 text-secondary">
+        @L["List.FooterSummary", Model.StartEntry, Model.EndEntry, Model.TotalCount]
+      </p>
+    </div>
+    <div class="col-auto">
+      <ul class="pagination m-0 ms-auto">
+        <li class="page-item @(currentPage <= 1 ? "disabled" : string.Empty)">
+          <a class="page-link @($"{Model.Prefix}-page-link")" href="#" data-page="@(currentPage - 1)" tabindex="-1" aria-disabled="@(currentPage <= 1)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
+              <path d="M15 6l-6 6l6 6"></path>
+            </svg>
+          </a>
+        </li>
+        @for (var pageNumber = startPage; pageNumber <= endPage; pageNumber++)
+        {
+          <li class="page-item @(pageNumber == currentPage ? "active" : string.Empty)">
+            <a class="page-link @($"{Model.Prefix}-page-link")" href="#" data-page="@pageNumber">@pageNumber</a>
+          </li>
+        }
+        <li class="page-item @(currentPage >= totalPages ? "disabled" : string.Empty)">
+          <a class="page-link @($"{Model.Prefix}-page-link")" href="#" data-page="@(currentPage + 1)" aria-disabled="@(currentPage >= totalPages)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
+              <path d="M9 6l6 6l-6 6"></path>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

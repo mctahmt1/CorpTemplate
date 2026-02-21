@@ -1,14 +1,16 @@
-@page
+﻿@page
+@using Admin.Localization
+@using Microsoft.Extensions.Localization
 @model Admin.Pages.Profile.IndexModel
 @{
-  ViewData["Title"] = "Profilim";
+  ViewData["Title"] = L["Profile.PageTitle"];
 }
 
 <div class="page-header d-print-none">
   <div class="container-xl">
     <div class="row g-2 align-items-center">
       <div class="col">
-        <h2 class="page-title">Profilim</h2>
+        <h2 class="page-title">@L["Profile.PageTitle"]</h2>
       </div>
     </div>
   </div>
@@ -16,15 +18,12 @@
 
 <div class="page-body">
   <div class="container-xl">
-    @if (TempData["SuccessMessage"] is string successMessage && !string.IsNullOrWhiteSpace(successMessage))
-    {
-      <div class="alert alert-success" role="alert">@successMessage</div>
-    }
+    @Html.AntiForgeryToken()
     <div class="row row-deck row-cards">
       <div class="col-12">
         <div class="card">
           <div class="card-body">
-            <h3 class="mb-3">Rolum</h3>
+            <h3 class="mb-3">@L["Profile.RoleTitle"]</h3>
             <div class="h2 mb-0">@Model.RolesDisplay</div>
           </div>
         </div>
@@ -32,21 +31,16 @@
 
       <div class="col-lg-6">
         <div class="card">
-          <div class="card-header"><h3 class="card-title">Hesap Bilgileri</h3></div>
+          <div class="card-header"><h3 class="card-title">@L["Profile.AccountInfoTitle"]</h3></div>
           <div class="card-body">
-            @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
-            {
-              <div class="alert alert-danger">@Model.ErrorMessage</div>
-            }
-
             <dl class="row">
-              <dt class="col-4">E-posta</dt>
+              <dt class="col-4">@L["Profile.Email"]</dt>
               <dd class="col-8">@Model.Profile.Email</dd>
-              <dt class="col-4">Ad</dt>
-              <dd class="col-8">@Model.Profile.DisplayName</dd>
-              <dt class="col-4">Durum</dt>
-              <dd class="col-8">@(Model.Profile.IsActive ? "Aktif" : "Pasif")</dd>
-              <dt class="col-4">Olusturma</dt>
+              <dt class="col-4">@L["Profile.DisplayName"]</dt>
+              <dd id="profile-display-name-value" class="col-8">@Model.Profile.DisplayName</dd>
+              <dt class="col-4">@L["Profile.Status"]</dt>
+              <dd class="col-8">@(Model.Profile.IsActive ? L["Profile.Status.Active"] : L["Profile.Status.Passive"])</dd>
+              <dt class="col-4">@L["Profile.CreatedAt"]</dt>
               <dd class="col-8">@Model.Profile.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</dd>
             </dl>
           </div>
@@ -55,16 +49,15 @@
 
       <div class="col-lg-6">
         <div class="card">
-          <div class="card-header"><h3 class="card-title">Adimi Guncelle</h3></div>
+          <div class="card-header"><h3 class="card-title">@L["Profile.UpdateNameTitle"]</h3></div>
           <div class="card-body">
-            <form method="post" asp-page-handler="UpdateName" novalidate>
-              <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <form id="profile-name-form" novalidate>
               <div class="mb-3">
-                <label asp-for="NameInput.DisplayName" class="form-label"></label>
-                <input asp-for="NameInput.DisplayName" class="form-control" />
-                <span asp-validation-for="NameInput.DisplayName" class="text-danger"></span>
+                <label class="form-label" for="profile-display-name">@L["Profile.DisplayName"]</label>
+                <input id="profile-display-name" value="@Model.NameInput.DisplayName" class="form-control" />
+                <div data-name-field-error="DisplayName" class="invalid-feedback d-block"></div>
               </div>
-              <button type="submit" class="btn btn-primary">Kaydet</button>
+              <button type="submit" class="btn btn-primary">@L["Profile.UpdateNameButton"]</button>
             </form>
           </div>
         </div>
@@ -72,28 +65,27 @@
 
       <div class="col-12">
         <div class="card">
-          <div class="card-header"><h3 class="card-title">Sifremi Guncelle</h3></div>
+          <div class="card-header"><h3 class="card-title">@L["Profile.ChangePasswordTitle"]</h3></div>
           <div class="card-body">
-            <form method="post" asp-page-handler="ChangePassword" novalidate>
-              <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <form id="profile-password-form" novalidate>
               <div class="row">
                 <div class="col-md-4 mb-3">
-                  <label asp-for="PasswordInput.CurrentPassword" class="form-label"></label>
-                  <input asp-for="PasswordInput.CurrentPassword" class="form-control" type="password" autocomplete="current-password" />
-                  <span asp-validation-for="PasswordInput.CurrentPassword" class="text-danger"></span>
+                  <label class="form-label" for="profile-current-password">@L["Profile.CurrentPassword"]</label>
+                  <input id="profile-current-password" class="form-control" type="password" autocomplete="current-password" />
+                  <div data-password-field-error="CurrentPassword" class="invalid-feedback d-block"></div>
                 </div>
                 <div class="col-md-4 mb-3">
-                  <label asp-for="PasswordInput.NewPassword" class="form-label"></label>
-                  <input asp-for="PasswordInput.NewPassword" class="form-control" type="password" autocomplete="new-password" />
-                  <span asp-validation-for="PasswordInput.NewPassword" class="text-danger"></span>
+                  <label class="form-label" for="profile-new-password">@L["Profile.NewPassword"]</label>
+                  <input id="profile-new-password" class="form-control" type="password" autocomplete="new-password" />
+                  <div data-password-field-error="NewPassword" class="invalid-feedback d-block"></div>
                 </div>
                 <div class="col-md-4 mb-3">
-                  <label asp-for="PasswordInput.ConfirmNewPassword" class="form-label"></label>
-                  <input asp-for="PasswordInput.ConfirmNewPassword" class="form-control" type="password" autocomplete="new-password" />
-                  <span asp-validation-for="PasswordInput.ConfirmNewPassword" class="text-danger"></span>
+                  <label class="form-label" for="profile-confirm-password">@L["Profile.ConfirmNewPassword"]</label>
+                  <input id="profile-confirm-password" class="form-control" type="password" autocomplete="new-password" />
+                  <div data-password-field-error="ConfirmNewPassword" class="invalid-feedback d-block"></div>
                 </div>
               </div>
-              <button type="submit" class="btn btn-warning">Sifreyi Guncelle</button>
+              <button type="submit" class="btn btn-warning">@L["Profile.ChangePasswordButton"]</button>
             </form>
           </div>
         </div>
@@ -101,3 +93,235 @@
     </div>
   </div>
 </div>
+
+@section Scripts {
+  <script>
+    (function () {
+      const updateNameUrl = '@Url.Page("/Profile/Index", "UpdateNameAjax")';
+      const changePasswordUrl = '@Url.Page("/Profile/Index", "ChangePasswordAjax")';
+      const antiForgeryToken = $('input[name="__RequestVerificationToken"]').first().val();
+      const bootstrapApi = window.bootstrap || (window.mctadmin && window.mctadmin.bootstrap);
+
+      const t = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new
+      {
+        operationFailed = L["Common.OperationFailed"].Value,
+        unexpectedError = L["Common.UnexpectedError"].Value,
+        nameUpdated = L["Profile.Message.NameUpdated"].Value,
+        passwordUpdated = L["Profile.Message.PasswordUpdated"].Value,
+        resultSuccessTitle = L["Settings.Localization.Result.SuccessTitle"].Value,
+        resultErrorTitle = L["Settings.Localization.Result.ErrorTitle"].Value,
+        resultCloseButton = L["Settings.Localization.Result.CloseButton"].Value
+      }));
+
+      function normalizeFieldName(field) {
+        if (!field) {
+          return '';
+        }
+        return field.toString().trim().split('.').pop();
+      }
+
+      function toErrorDetails(errors) {
+        return (errors || [])
+          .map(function (err) {
+            if (!err) {
+              return '';
+            }
+
+            if (err.code) {
+              return `${err.code}: ${err.message || ''}`.trim();
+            }
+
+            return (err.message || '').trim();
+          })
+          .filter(function (x) { return !!x; });
+      }
+
+      function clearNameErrors() {
+        $('[data-name-field-error]').text('');
+      }
+
+      function clearPasswordErrors() {
+        $('[data-password-field-error]').text('');
+      }
+
+      function showResultModal(type, message, details) {
+        const feedback = window.AdminUiFeedback || window.AdminListCommon;
+        if (feedback && typeof feedback.openResultModal === 'function') {
+          feedback.openResultModal({
+            type: type,
+            title: type === 'success' ? t.resultSuccessTitle : t.resultErrorTitle,
+            message: message,
+            details: details || [],
+            closeText: t.resultCloseButton
+          });
+          return;
+        }
+
+        const modalId = `profile-result-fallback-${Date.now()}`;
+        const statusClass = type === 'success' ? 'bg-success' : 'bg-danger';
+        const iconClass = type === 'success' ? 'text-green' : 'text-danger';
+        const iconPaths = type === 'success'
+          ? '<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M9 12l2 2l4 -4"></path>'
+          : '<path d="M12 9v4"></path><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"></path><path d="M12 16h.01"></path>';
+        const safeTitle = $('<div>').text(type === 'success' ? t.resultSuccessTitle : t.resultErrorTitle).html();
+        const safeMessage = $('<div>').text(message || '').html();
+        const safeClose = $('<div>').text(t.resultCloseButton).html();
+        const detailHtml = (details || [])
+          .map(function (x) { return `<li>${$('<div>').text(x || '').html()}</li>`; })
+          .join('');
+
+        const html = `
+<div class="modal modal-blur fade" id="${modalId}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <button type="button" class="btn-close" data-fallback-close="true" aria-label="${safeClose}"></button>
+      <div class="modal-status ${statusClass}"></div>
+      <div class="modal-body text-center py-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon mb-2 ${iconClass} icon-lg">${iconPaths}</svg>
+        <h3>${safeTitle}</h3>
+        <div class="text-secondary">${safeMessage}</div>
+        ${detailHtml ? `<ul class="text-start mb-0 mt-2">${detailHtml}</ul>` : ''}
+      </div>
+      <div class="modal-footer">
+        <div class="w-100">
+          <button type="button" class="btn btn-primary w-100" data-fallback-close="true">${safeClose}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+        $('body').append(html);
+        const modalElement = document.getElementById(modalId);
+        if (bootstrapApi && bootstrapApi.Modal) {
+          const modal = new bootstrapApi.Modal(modalElement);
+          modal.show();
+        } else {
+          modalElement.classList.add('show');
+          modalElement.style.display = 'block';
+          modalElement.removeAttribute('aria-hidden');
+          document.body.classList.add('modal-open');
+          $('body').append('<div class="modal-backdrop fade show"></div>');
+        }
+
+        $(document).off('click', `[data-fallback-close="true"]`).on('click', `[data-fallback-close="true"]`, function () {
+          const modalInstance = bootstrapApi && bootstrapApi.Modal
+            ? bootstrapApi.Modal.getInstance(modalElement)
+            : null;
+          if (modalInstance) {
+            modalInstance.hide();
+          }
+
+          modalElement.classList.remove('show');
+          modalElement.style.display = 'none';
+          modalElement.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('modal-open');
+          $('.modal-backdrop').remove();
+          $(`#${modalId}`).remove();
+        });
+      }
+
+      function renderNameErrors(errors) {
+        (errors || []).forEach(function (err) {
+          const field = normalizeFieldName(err.field);
+          if (field) {
+            $(`[data-name-field-error="${field}"]`).text(err.message || '');
+          }
+        });
+      }
+
+      function renderPasswordErrors(errors) {
+        (errors || []).forEach(function (err) {
+          const field = normalizeFieldName(err.field);
+          if (field) {
+            $(`[data-password-field-error="${field}"]`).text(err.message || '');
+          }
+        });
+      }
+
+      $('#profile-name-form').on('submit', function (event) {
+        event.preventDefault();
+        clearNameErrors();
+
+        const payload = {
+          displayName: $('#profile-display-name').val() || ''
+        };
+
+        $.ajax({
+          url: updateNameUrl,
+          type: 'POST',
+          headers: {
+            RequestVerificationToken: antiForgeryToken
+          },
+          contentType: 'application/json; charset=utf-8',
+          dataType: 'json',
+          data: JSON.stringify(payload)
+        }).done(function (result) {
+          if (!result || !result.success) {
+            renderNameErrors(result?.errors || []);
+            const hasFieldError = (result?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+            if (!hasFieldError) {
+              showResultModal('error', result?.message || t.operationFailed, toErrorDetails(result?.errors));
+            }
+            return;
+          }
+
+          showResultModal('success', result.message || t.nameUpdated);
+          if (result.data && result.data.displayName) {
+            $('#profile-display-name-value').text(result.data.displayName);
+          }
+        }).fail(function (xhr) {
+          const response = xhr.responseJSON;
+          renderNameErrors(response?.errors || []);
+          const hasFieldError = (response?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+          if (!hasFieldError) {
+            showResultModal('error', response?.message || t.unexpectedError, toErrorDetails(response?.errors));
+          }
+        });
+      });
+
+      $('#profile-password-form').on('submit', function (event) {
+        event.preventDefault();
+        clearPasswordErrors();
+
+        const payload = {
+          currentPassword: $('#profile-current-password').val() || '',
+          newPassword: $('#profile-new-password').val() || '',
+          confirmNewPassword: $('#profile-confirm-password').val() || ''
+        };
+
+        $.ajax({
+          url: changePasswordUrl,
+          type: 'POST',
+          headers: {
+            RequestVerificationToken: antiForgeryToken
+          },
+          contentType: 'application/json; charset=utf-8',
+          dataType: 'json',
+          data: JSON.stringify(payload)
+        }).done(function (result) {
+          if (!result || !result.success) {
+            renderPasswordErrors(result?.errors || []);
+            const hasFieldError = (result?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+            if (!hasFieldError) {
+              showResultModal('error', result?.message || t.operationFailed, toErrorDetails(result?.errors));
+            }
+            return;
+          }
+
+          showResultModal('success', result.message || t.passwordUpdated);
+          $('#profile-current-password').val('');
+          $('#profile-new-password').val('');
+          $('#profile-confirm-password').val('');
+        }).fail(function (xhr) {
+          const response = xhr.responseJSON;
+          renderPasswordErrors(response?.errors || []);
+          const hasFieldError = (response?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+          if (!hasFieldError) {
+            showResultModal('error', response?.message || t.unexpectedError, toErrorDetails(response?.errors));
+          }
+        });
+      });
+    })();
+  </script>
+}

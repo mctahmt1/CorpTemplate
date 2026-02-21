@@ -1,8 +1,10 @@
-using Admin.Api;
+﻿using Admin.Api;
+using Admin.Contracts.Profile;
+using Admin.Localization;
 using Admin.Security;
-using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace Admin.Pages.Profile;
 
@@ -10,11 +12,13 @@ public sealed class IndexModel : PageModel
 {
     private readonly IAdminApiClient _apiClient;
     private readonly IAdminAuthService _authService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public IndexModel(IAdminApiClient apiClient, IAdminAuthService authService)
+    public IndexModel(IAdminApiClient apiClient, IAdminAuthService authService, IStringLocalizer<SharedResource> localizer)
     {
         _apiClient = apiClient;
         _authService = authService;
+        _localizer = localizer;
     }
 
     public MyProfileDto Profile { get; private set; } = new();
@@ -23,9 +27,6 @@ public sealed class IndexModel : PageModel
 
     [BindProperty]
     public UpdateNameInput NameInput { get; set; } = new();
-
-    [BindProperty]
-    public ChangePasswordInput PasswordInput { get; set; } = new();
 
     public async Task<IActionResult> OnGetAsync(CancellationToken cancellationToken)
     {
@@ -39,67 +40,59 @@ public sealed class IndexModel : PageModel
         return Page();
     }
 
-    public async Task<IActionResult> OnPostUpdateNameAsync(CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostUpdateNameAjaxAsync([FromBody] UpdateNameRequest request, CancellationToken cancellationToken)
     {
-        var authResult = EnsureAuthenticated();
-        if (authResult is not null)
+        if (!_authService.IsAuthenticated(HttpContext))
         {
-            return authResult;
-        }
-
-        if (!TryValidateModel(NameInput, nameof(NameInput)))
-        {
-            await LoadProfileAsync(cancellationToken);
-            return Page();
+            return UnauthorizedJson();
         }
 
         var response = await _apiClient.PutAsync<UpdateNameRequest, MyProfileDto>(
             "/profile/me",
-            new UpdateNameRequest(NameInput.DisplayName),
+            request,
             _authService.GetAccessToken(HttpContext),
             cancellationToken);
 
         if (!response.Success || response.Data is null)
         {
-            MapEnvelopeErrors(response);
-            await LoadProfileAsync(cancellationToken);
-            return Page();
+            return BuildErrorJson(response);
         }
 
         _authService.UpdateDisplayName(HttpContext, response.Data.DisplayName);
-        TempData["SuccessMessage"] = response.Message;
-        return RedirectToPage();
+        return new JsonResult(new
+        {
+            success = true,
+            message = response.Message,
+            data = new
+            {
+                displayName = response.Data.DisplayName
+            }
+        });
     }
 
-    public async Task<IActionResult> OnPostChangePasswordAsync(CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostChangePasswordAjaxAsync([FromBody] ChangePasswordRequest request, CancellationToken cancellationToken)
     {
-        var authResult = EnsureAuthenticated();
-        if (authResult is not null)
+        if (!_authService.IsAuthenticated(HttpContext))
         {
-            return authResult;
-        }
-
-        if (!TryValidateModel(PasswordInput, nameof(PasswordInput)))
-        {
-            await LoadProfileAsync(cancellationToken);
-            return Page();
+            return UnauthorizedJson();
         }
 
         var response = await _apiClient.PutAsync<ChangePasswordRequest, object?>(
             "/profile/me/password",
-            new ChangePasswordRequest(PasswordInput.CurrentPassword, PasswordInput.NewPassword, PasswordInput.ConfirmNewPassword),
+            request,
             _authService.GetAccessToken(HttpContext),
             cancellationToken);
 
         if (!response.Success)
         {
-            MapEnvelopeErrors(response);
-            await LoadProfileAsync(cancellationToken);
-            return Page();
+            return BuildErrorJson(response);
         }
 
-        TempData["SuccessMessage"] = response.Message;
-        return RedirectToPage();
+        return new JsonResult(new
+        {
+            success = true,
+            message = response.Message
+        });
     }
 
     private IActionResult? EnsureAuthenticated()
@@ -130,53 +123,39 @@ public sealed class IndexModel : PageModel
         NameInput.DisplayName = Profile.DisplayName;
     }
 
-    private void MapEnvelopeErrors<T>(ApiEnvelope<T> response)
+    private JsonResult BuildErrorJson<T>(ApiEnvelope<T> response)
     {
-        if (response.Errors is not null)
+        return new JsonResult(new
         {
-            foreach (var error in response.Errors)
+            success = false,
+            message = response.Message,
+            errors = (response.Errors ?? Array.Empty<ApiEnvelopeError>()).Select(x => new
             {
-                var key = error.Code?.Trim() switch
-                {
-                    "DisplayName" => "NameInput.DisplayName",
-                    "CurrentPassword" => "PasswordInput.CurrentPassword",
-                    "NewPassword" => "PasswordInput.NewPassword",
-                    "ConfirmNewPassword" => "PasswordInput.ConfirmNewPassword",
-                    _ => string.Empty
-                };
-                ModelState.AddModelError(key, error.Message);
-            }
-            return;
-        }
+                code = x.Code,
+                message = x.Message,
+                field = x.Field
+            })
+        })
+        {
+            StatusCode = StatusCodes.Status400BadRequest
+        };
+    }
 
-        ModelState.AddModelError(string.Empty, response.Message);
+    private JsonResult UnauthorizedJson()
+    {
+        return new JsonResult(new
+        {
+            success = false,
+            message = _localizer["Common.UnauthorizedOperation"].Value,
+            errors = Array.Empty<object>()
+        })
+        {
+            StatusCode = StatusCodes.Status401Unauthorized
+        };
     }
 
     public sealed class UpdateNameInput
     {
-        [Required(ErrorMessage = "Ad alani zorunludur.")]
-        [StringLength(120, ErrorMessage = "Ad en fazla 120 karakter olabilir.")]
-        [Display(Name = "Ad / Display Name")]
         public string DisplayName { get; set; } = string.Empty;
     }
-
-    public sealed class ChangePasswordInput
-    {
-        [Required(ErrorMessage = "Mevcut sifre zorunludur.")]
-        [Display(Name = "Mevcut Sifre")]
-        public string CurrentPassword { get; set; } = string.Empty;
-
-        [Required(ErrorMessage = "Yeni sifre zorunludur.")]
-        [StringLength(128, MinimumLength = 8, ErrorMessage = "Sifre en az 8 karakter olmalidir.")]
-        [Display(Name = "Yeni Sifre")]
-        public string NewPassword { get; set; } = string.Empty;
-
-        [Required(ErrorMessage = "Sifre tekrar alani zorunludur.")]
-        [Compare(nameof(NewPassword), ErrorMessage = "Sifre tekrari eslesmiyor.")]
-        [Display(Name = "Yeni Sifre Tekrar")]
-        public string ConfirmNewPassword { get; set; } = string.Empty;
-    }
-
-    private sealed record UpdateNameRequest(string DisplayName);
-    private sealed record ChangePasswordRequest(string CurrentPassword, string NewPassword, string ConfirmNewPassword);
 }

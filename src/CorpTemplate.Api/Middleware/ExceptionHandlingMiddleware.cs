@@ -36,7 +36,7 @@ public sealed class ExceptionHandlingMiddleware
                 StatusCodes.Status400BadRequest,
                 "Common.ValidationError",
                 validationException.Errors
-                    .Select(x => new ApiError(x.PropertyName, x.ErrorMessage))
+                    .Select(x => new ApiError("Validation", x.ErrorMessage, x.PropertyName))
                     .ToArray() as IReadOnlyCollection<ApiError>),
 
             UnauthorizedAccessException unauthorizedAccessException => (

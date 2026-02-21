@@ -1,89 +1,181 @@
-@page
+﻿@page
+@using Admin.Localization
+@using Microsoft.Extensions.Localization
+@using System.Text.Json
+@inject IStringLocalizer<SharedResource> L
 @model Admin.Pages.Settings.LocalizationModel
 @{
-    ViewData["Title"] = "Dil Ayarlari";
+    ViewData["Title"] = L["Settings.Localization.Title"];
 }
 
 <div class="page-header d-print-none">
   <div class="container-xl">
-    <h2 class="page-title">Localization Ayarlari</h2>
+    <h2 class="page-title">@L["Settings.Localization.Title"]</h2>
   </div>
 </div>
 
 <div class="page-body">
   <div class="container-xl">
-    @if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+    @if (!string.IsNullOrWhiteSpace(Model.PageErrorMessage))
     {
-      <div class="alert alert-success" role="alert">@Model.SuccessMessage</div>
-    }
-
-    @if (Model.ShowRestartRequired)
-    {
-      <div class="alert alert-warning" role="alert">
-        Route prefix davranisi degisikligi icin uygulama yeniden baslatilmalidir.
-      </div>
-    }
-
-    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
-    {
-      <div class="alert alert-danger" role="alert">
-        <div>@Model.ErrorMessage</div>
-        @if (Model.Errors.Count > 0)
-        {
-          <ul class="mb-0 mt-2">
-            @foreach (var error in Model.Errors)
-            {
-              <li>@error.Code: @error.Message</li>
-            }
-          </ul>
-        }
-      </div>
+      <div class="alert alert-danger" role="alert">@Model.PageErrorMessage</div>
     }
 
     <div class="card">
       <div class="card-header">
-        <h3 class="card-title">Ayarlar</h3>
+        <h3 class="card-title">@L["Settings.Localization.Header"]</h3>
       </div>
       <div class="card-body">
-        <form method="post">
-          <input type="hidden" asp-for="Input.RowVersion" />
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <div class="card">
+              <div class="card-header">
+                <h4 class="card-title mb-0">@L["Settings.Localization.AdminSection"]</h4>
+              </div>
+              <div class="card-body">
+                <form method="post" asp-page-handler="SaveAdmin">
+                  <input type="hidden" asp-for="Input.Admin.RowVersion" />
 
-          <div class="mb-3">
-            <label class="form-label" asp-for="Input.DefaultCulture">Default Culture</label>
-            <select class="form-select" asp-for="Input.DefaultCulture">
-              @foreach (var culture in Model.SupportedCultures)
-              {
-                <option value="@culture">@culture</option>
-              }
-            </select>
+                  <div class="mb-3">
+                    <label class="form-label" asp-for="Input.Admin.DefaultCulture">@L["Settings.Localization.DefaultCulture"]</label>
+                    <select class="form-select" asp-for="Input.Admin.DefaultCulture">
+                      @foreach (var culture in Model.AdminDefaultCultureOptions)
+                      {
+                        <option value="@culture">@Model.GetCultureLabel(culture)</option>
+                      }
+                    </select>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">@L["Settings.Localization.EnabledCultures"]</label>
+                    @foreach (var culture in Model.AdminSupportedCultures)
+                    {
+                      <label class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="Input.Admin.EnabledCultures"
+                          value="@culture"
+                          checked="@Model.Input.Admin.EnabledCultures.Contains(culture, StringComparer.OrdinalIgnoreCase)" />
+                        <span class="form-check-label d-inline-flex align-items-center gap-2">
+                          <img src="@Model.GetCultureFlagPath(culture)" alt="@culture" style="width:18px;height:12px;border-radius:2px;" onerror="this.style.display='none'" />
+                          <span>@Model.GetCultureLabel(culture)</span>
+                        </span>
+                      </label>
+                    }
+                  </div>
+
+                  <button type="submit" class="btn btn-primary">@L["Settings.Localization.SaveAdmin"]</button>
+                </form>
+              </div>
+            </div>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label">Enabled Cultures</label>
-            @foreach (var culture in Model.SupportedCultures)
-            {
-              <label class="form-check">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  name="Input.EnabledCultures"
-                  value="@culture"
-                  checked="@Model.Input.EnabledCultures.Contains(culture, StringComparer.OrdinalIgnoreCase)" />
-                <span class="form-check-label">@culture</span>
-              </label>
-            }
-          </div>
+          <div class="col-12 col-lg-6">
+            <div class="card">
+              <div class="card-header">
+                <h4 class="card-title mb-0">@L["Settings.Localization.WebSection"]</h4>
+              </div>
+              <div class="card-body">
+                <form method="post" asp-page-handler="SaveWeb">
+                  <input type="hidden" asp-for="Input.Web.RowVersion" />
 
-          <div class="mb-3">
-            <label class="form-check">
-              <input class="form-check-input" asp-for="Input.UseLanguagePrefixWhenMultiple" />
-              <span class="form-check-label">Birden fazla dilde route prefix kullan</span>
-            </label>
-          </div>
+                  <div class="mb-3">
+                    <label class="form-label" asp-for="Input.Web.DefaultCulture">@L["Settings.Localization.DefaultCulture"]</label>
+                    <select class="form-select" asp-for="Input.Web.DefaultCulture">
+                      @foreach (var culture in Model.WebDefaultCultureOptions)
+                      {
+                        <option value="@culture">@Model.GetCultureLabel(culture)</option>
+                      }
+                    </select>
+                  </div>
 
-          <button type="submit" class="btn btn-primary">Kaydet</button>
-        </form>
+                  <div class="mb-3">
+                    <label class="form-label">@L["Settings.Localization.EnabledCultures"]</label>
+                    @foreach (var culture in Model.SupportedCultures)
+                    {
+                      <label class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="Input.Web.EnabledCultures"
+                          value="@culture"
+                          checked="@Model.Input.Web.EnabledCultures.Contains(culture, StringComparer.OrdinalIgnoreCase)" />
+                        <span class="form-check-label d-inline-flex align-items-center gap-2">
+                          <img src="@Model.GetCultureFlagPath(culture)" alt="@culture" style="width:18px;height:12px;border-radius:2px;" onerror="this.style.display='none'" />
+                          <span>@Model.GetCultureLabel(culture)</span>
+                        </span>
+                      </label>
+                    }
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-check">
+                      <input class="form-check-input" asp-for="Input.Web.UseLanguagePrefixWhenMultiple" />
+                      <span class="form-check-label">@L["Settings.Localization.UsePrefixMultiple"]</span>
+                    </label>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary">@L["Settings.Localization.SaveWeb"]</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </div>
+
+@section Scripts {
+  <script>
+    (function () {
+      $(function () {
+        const resultState = @Html.Raw(JsonSerializer.Serialize(new
+        {
+          Show = Model.ShowResultModal,
+          Type = Model.ResultType,
+          Message = Model.ResultMessage ?? string.Empty,
+          Details = Model.ResultDetails.ToArray(),
+          ReloadAfterClose = Model.ReloadAfterModalClose,
+          SuccessTitle = L["Settings.Localization.Result.SuccessTitle"].Value,
+          WarningTitle = L["Settings.Localization.Result.WarningTitle"].Value,
+          ErrorTitle = L["Settings.Localization.Result.ErrorTitle"].Value,
+          CloseButton = L["Settings.Localization.Result.CloseButton"].Value
+        }));
+
+        if (!resultState || !resultState.Show) {
+          return;
+        }
+
+        const helper = window.AdminUiFeedback || window.AdminListCommon;
+        if (!helper || typeof helper.openResultModal !== 'function') {
+          console.error('Result modal helper is not available.');
+          return;
+        }
+
+        const resultType = (resultState.Type || '').toLowerCase();
+        let title = resultState.SuccessTitle;
+        if (resultType === 'warning') {
+          title = resultState.WarningTitle;
+        } else if (resultType === 'error') {
+          title = resultState.ErrorTitle;
+        }
+
+        helper.openResultModal({
+          type: resultType === 'error' ? 'error' : 'success',
+          title: title,
+          message: resultState.Message || '',
+          details: resultState.Details || [],
+          closeText: resultState.CloseButton,
+          onClose: function () {
+            if (resultState.ReloadAfterClose) {
+              const targetUrl = window.location.pathname + window.location.search + window.location.hash;
+              window.location.assign(targetUrl);
+            }
+          }
+        });
+      });
+    })();
+  </script>
+}

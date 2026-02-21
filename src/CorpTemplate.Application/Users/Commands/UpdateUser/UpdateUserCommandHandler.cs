@@ -8,22 +8,22 @@ namespace CorpTemplate.Application.Users.Commands.UpdateUser;
 
 public sealed class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, UserDto>
 {
-    private readonly IManagedUserRepository _managedUserRepository;
+    private readonly IUserRepository _userRepository;
     private readonly IUnitOfWork _unitOfWork;
 
-    public UpdateUserCommandHandler(IManagedUserRepository managedUserRepository, IUnitOfWork unitOfWork)
+    public UpdateUserCommandHandler(IUserRepository userRepository, IUnitOfWork unitOfWork)
     {
-        _managedUserRepository = managedUserRepository;
+        _userRepository = userRepository;
         _unitOfWork = unitOfWork;
     }
 
     public async Task<UserDto> Handle(UpdateUserCommand request, CancellationToken cancellationToken)
     {
-        var user = await _managedUserRepository.GetByIdAsync(request.Id, cancellationToken)
+        var user = await _userRepository.GetByIdAsync(request.Id, cancellationToken)
             ?? throw new KeyNotFoundException("Users.NotFound");
 
         var normalizedEmail = request.Email.Trim().ToLowerInvariant();
-        var duplicatedEmail = await _managedUserRepository.Query()
+        var duplicatedEmail = await _userRepository.Query()
             .AnyAsync(x => x.Email == normalizedEmail && x.Id != request.Id, cancellationToken);
 
         if (duplicatedEmail)
@@ -31,13 +31,12 @@ public sealed class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand
             throw new InvalidOperationException("Users.EmailAlreadyExists");
         }
 
-        user.Name = request.Name.Trim();
+        user.DisplayName = request.Name.Trim();
         user.Email = normalizedEmail;
-        user.Phone = string.IsNullOrWhiteSpace(request.Phone) ? null : request.Phone.Trim();
 
-        _managedUserRepository.Update(user);
+        _userRepository.Update(user);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new UserDto(user.Id, user.Name, user.Email, user.Phone, user.CreatedAt, user.UpdatedAt);
+        return new UserDto(user.Id, user.DisplayName, user.Email, null, user.CreatedAt, user.UpdatedAt);
     }
 }

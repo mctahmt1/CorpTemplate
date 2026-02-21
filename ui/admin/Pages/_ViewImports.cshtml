@@ -1,3 +1,9 @@
 ﻿@using Admin
 @namespace Admin.Pages
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using System.Globalization
+@using Admin.Localization
+@using Admin.Security
+@using Microsoft.Extensions.Localization
+@inject IAdminAuthService AuthService
+@inject IStringLocalizer<SharedResource> L

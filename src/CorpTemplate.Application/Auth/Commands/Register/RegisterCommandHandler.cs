@@ -47,16 +47,22 @@ public sealed class RegisterCommandHandler : IRequestHandler<RegisterCommand, Au
             IsActive = true
         };
 
-        var defaultRole = await _userRepository.GetRoleByNameAsync(RoleNames.User, cancellationToken);
-        if (defaultRole is not null)
+        var targetRoleName = string.IsNullOrWhiteSpace(request.Role)
+            ? RoleNames.User
+            : request.Role.Trim();
+
+        var defaultRole = await _userRepository.GetRoleByNameAsync(targetRoleName, cancellationToken);
+        if (defaultRole is null)
         {
-            user.UserRoles.Add(new UserRole
-            {
-                UserId = user.Id,
-                RoleId = defaultRole.Id,
-                Role = defaultRole
-            });
+            throw new InvalidOperationException("Auth.RoleNotFound");
         }
+
+        user.UserRoles.Add(new UserRole
+        {
+            UserId = user.Id,
+            RoleId = defaultRole.Id,
+            Role = defaultRole
+        });
 
         await _userRepository.AddAsync(user, cancellationToken);
 

@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+
+  <data name="Common.Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Common.OperationFailed" xml:space="preserve"><value>İşlem başarısız.</value></data>
+  <data name="Common.UnexpectedError" xml:space="preserve"><value>İşlem sırasında hata oluştu.</value></data>
+  <data name="Common.UnauthorizedOperation" xml:space="preserve"><value>Yetkisiz işlem.</value></data>
+  <data name="Common.ForbiddenOperation" xml:space="preserve"><value>Bu işlem için yetkiniz yok.</value></data>
+
+  <data name="Layout.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Layout.Users" xml:space="preserve"><value>Kullanıcılar</value></data>
+  <data name="Layout.LocalizationSettings" xml:space="preserve"><value>Dil Ayarları</value></data>
+  <data name="Layout.Profile" xml:space="preserve"><value>Profilim</value></data>
+  <data name="Layout.ProfileMenu" xml:space="preserve"><value>Profil menüsü</value></data>
+  <data name="Layout.Login" xml:space="preserve"><value>Giriş</value></data>
+  <data name="Layout.Logout" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="Layout.Languages" xml:space="preserve"><value>Diller</value></data>
+  <data name="Layout.Theme.Dark" xml:space="preserve"><value>Koyu tema</value></data>
+  <data name="Layout.Theme.Light" xml:space="preserve"><value>Açık tema</value></data>
+
+  <data name="List.Show" xml:space="preserve"><value>Göster</value></data>
+  <data name="List.Search" xml:space="preserve"><value>Ara</value></data>
+  <data name="List.SearchAria" xml:space="preserve"><value>Ara</value></data>
+  <data name="List.PageSizeAria" xml:space="preserve"><value>Sayfa başına kayıt</value></data>
+  <data name="List.SelectedDeleteTitle" xml:space="preserve"><value>Seçilenleri Sil</value></data>
+  <data name="List.FooterSummary" xml:space="preserve"><value>Gösterilen: {0} - {1} / {2}</value></data>
+
+  <data name="Settings.Localization.Title" xml:space="preserve"><value>Dil Ayarları</value></data>
+  <data name="Settings.Localization.Header" xml:space="preserve"><value>Admin ve Web Dil Konfigürasyonu</value></data>
+  <data name="Settings.Localization.AdminSection" xml:space="preserve"><value>Admin Panel Dilleri</value></data>
+  <data name="Settings.Localization.WebSection" xml:space="preserve"><value>Web/API Dilleri</value></data>
+  <data name="Settings.Localization.DefaultCulture" xml:space="preserve"><value>Varsayılan Dil</value></data>
+  <data name="Settings.Localization.EnabledCultures" xml:space="preserve"><value>Etkin Diller</value></data>
+  <data name="Settings.Localization.UsePrefixMultiple" xml:space="preserve"><value>Birden fazla dilde URL ön eki kullan (/en/api/... gibi)</value></data>
+  <data name="Settings.Localization.RestartRequired" xml:space="preserve"><value>Web/API route prefix değişikliği için uygulama yeniden başlatılmalıdır.</value></data>
+  <data name="Settings.Localization.SaveAdmin" xml:space="preserve"><value>Admin Dillerini Kaydet</value></data>
+  <data name="Settings.Localization.SaveWeb" xml:space="preserve"><value>Web Dillerini Kaydet</value></data>
+  <data name="Settings.Localization.Result.SuccessTitle" xml:space="preserve"><value>İşlem Başarılı</value></data>
+  <data name="Settings.Localization.Result.WarningTitle" xml:space="preserve"><value>Dikkat</value></data>
+  <data name="Settings.Localization.Result.ErrorTitle" xml:space="preserve"><value>Hata</value></data>
+  <data name="Settings.Localization.Result.CloseButton" xml:space="preserve"><value>Kapat</value></data>
+
+  <data name="Users.PageTitle" xml:space="preserve"><value>Kullanıcılar</value></data>
+  <data name="Users.ManagementTitle" xml:space="preserve"><value>Kullanıcı Yönetimi</value></data>
+  <data name="Users.Add" xml:space="preserve"><value>Kullanıcı Ekle</value></data>
+  <data name="Users.SearchPlaceholder" xml:space="preserve"><value>Kullanıcı ara</value></data>
+  <data name="Users.EntriesLabel" xml:space="preserve"><value>kayıt</value></data>
+  <data name="Users.BulkDelete.Button" xml:space="preserve"><value>Seçilenleri Sil</value></data>
+  <data name="Users.BulkDelete.Title" xml:space="preserve"><value>Seçili kullanıcılar silinsin mi?</value></data>
+  <data name="Users.BulkDelete.Description" xml:space="preserve"><value>Bu işlem geri alınamaz.</value></data>
+  <data name="Users.BulkDelete.Confirm" xml:space="preserve"><value>Evet, Sil</value></data>
+  <data name="Users.BulkDelete.Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+
+  <data name="Users.Table.Title" xml:space="preserve"><value>Kullanıcılar</value></data>
+  <data name="Users.Table.No" xml:space="preserve"><value>No</value></data>
+  <data name="Users.Table.User" xml:space="preserve"><value>Kullanıcı</value></data>
+  <data name="Users.Table.Email" xml:space="preserve"><value>E-posta</value></data>
+  <data name="Users.Table.Roles" xml:space="preserve"><value>Roller</value></data>
+  <data name="Users.Table.CreatedAt" xml:space="preserve"><value>Oluşturma</value></data>
+  <data name="Users.Table.Status" xml:space="preserve"><value>Durum</value></data>
+  <data name="Users.Table.Actions" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="Users.Table.NoRecords" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="Users.Table.SelectAllAria" xml:space="preserve"><value>Tüm kullanıcıları seç</value></data>
+  <data name="Users.Table.SelectRowAria" xml:space="preserve"><value>Kullanıcı seç</value></data>
+  <data name="Users.Status.Active" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Users.Status.Passive" xml:space="preserve"><value>Pasif</value></data>
+  <data name="Users.Action.Edit" xml:space="preserve"><value>Güncelle</value></data>
+  <data name="Users.Action.Delete" xml:space="preserve"><value>Sil</value></data>
+
+  <data name="Users.Modal.CreateTitle" xml:space="preserve"><value>Yeni Kullanıcı</value></data>
+  <data name="Users.Modal.UpdateTitle" xml:space="preserve"><value>Kullanıcıyı Güncelle</value></data>
+  <data name="Users.Modal.CloseAria" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Users.Modal.DisplayNameLabel" xml:space="preserve"><value>Ad Soyad</value></data>
+  <data name="Users.Modal.DisplayNamePlaceholder" xml:space="preserve"><value>Ad Soyad</value></data>
+  <data name="Users.Modal.RoleTypeLabel" xml:space="preserve"><value>Rol Tipi</value></data>
+  <data name="Users.Modal.RoleUserDescription" xml:space="preserve"><value>Yalnızca kendine atanan ekran ve işlemleri kullanır.</value></data>
+  <data name="Users.Modal.RoleAdminDescription" xml:space="preserve"><value>Kullanıcı, ayar ve yönetim işlemlerine tam erişim sağlar.</value></data>
+  <data name="Users.Modal.EmailLabel" xml:space="preserve"><value>E-posta</value></data>
+  <data name="Users.Modal.EmailPlaceholder" xml:space="preserve"><value>ornek@firma.com</value></data>
+  <data name="Users.Modal.PasswordCreateLabel" xml:space="preserve"><value>Şifre</value></data>
+  <data name="Users.Modal.PasswordUpdateLabel" xml:space="preserve"><value>Şifre (değiştirmek için doldurun)</value></data>
+  <data name="Users.Modal.PasswordPlaceholder" xml:space="preserve"><value>********</value></data>
+  <data name="Users.Modal.Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Users.Modal.Create" xml:space="preserve"><value>Kullanıcıyı Oluştur</value></data>
+  <data name="Users.Modal.Save" xml:space="preserve"><value>Kaydet</value></data>
+
+  <data name="Users.Message.CreateSuccess" xml:space="preserve"><value>Kullanıcı başarıyla oluşturuldu.</value></data>
+  <data name="Users.Message.UpdateSuccess" xml:space="preserve"><value>Kullanıcı başarıyla güncellendi.</value></data>
+  <data name="Users.Message.FetchFailed" xml:space="preserve"><value>Kullanıcı bilgileri alınamadı.</value></data>
+  <data name="Users.Message.DeleteConfirm" xml:space="preserve"><value>Bu kullanıcıyı silmek istediğinize emin misiniz?</value></data>
+  <data name="Users.Message.DeleteFailed" xml:space="preserve"><value>Silme işlemi başarısız.</value></data>
+  <data name="Users.Message.DeleteError" xml:space="preserve"><value>Silme işlemi sırasında hata oluştu.</value></data>
+  <data name="Users.Message.BulkDeleteFailed" xml:space="preserve"><value>Toplu silme işlemi başarısız.</value></data>
+  <data name="Users.Message.BulkDeleteError" xml:space="preserve"><value>Toplu silme işlemi sırasında hata oluştu.</value></data>
+  <data name="Users.Message.NoSelection" xml:space="preserve"><value>Silinecek kayıt seçilmedi.</value></data>
+  <data name="Users.Message.BulkDeletePartialFailed" xml:space="preserve"><value>Bazı kayıtlar silinemedi.</value></data>
+  <data name="Users.Message.DeletedCount" xml:space="preserve"><value>{0} kayıt silindi.</value></data>
+  <data name="Users.Message.AlreadyDeleted" xml:space="preserve"><value>Kullanıcı zaten silinmiş.</value></data>
+  <data name="Users.Message.AlreadyDeletedMany" xml:space="preserve"><value>{0} kayıt zaten silinmişti.</value></data>
+  <data name="Users.Message.DeletedWithSkipped" xml:space="preserve"><value>{0} kayıt silindi, {1} kayıt zaten silinmişti.</value></data>
+
+  <data name="Profile.PageTitle" xml:space="preserve"><value>Profilim</value></data>
+  <data name="Profile.RoleTitle" xml:space="preserve"><value>Rolüm</value></data>
+  <data name="Profile.AccountInfoTitle" xml:space="preserve"><value>Hesap Bilgileri</value></data>
+  <data name="Profile.Email" xml:space="preserve"><value>E-posta</value></data>
+  <data name="Profile.DisplayName" xml:space="preserve"><value>Ad Soyad</value></data>
+  <data name="Profile.Status" xml:space="preserve"><value>Durum</value></data>
+  <data name="Profile.CreatedAt" xml:space="preserve"><value>Oluşturma</value></data>
+  <data name="Profile.Status.Active" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Profile.Status.Passive" xml:space="preserve"><value>Pasif</value></data>
+  <data name="Profile.UpdateNameTitle" xml:space="preserve"><value>Adımı Güncelle</value></data>
+  <data name="Profile.UpdateNameButton" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Profile.ChangePasswordTitle" xml:space="preserve"><value>Şifremi Güncelle</value></data>
+  <data name="Profile.CurrentPassword" xml:space="preserve"><value>Mevcut Şifre</value></data>
+  <data name="Profile.NewPassword" xml:space="preserve"><value>Yeni Şifre</value></data>
+  <data name="Profile.ConfirmNewPassword" xml:space="preserve"><value>Yeni Şifre (Tekrar)</value></data>
+  <data name="Profile.ChangePasswordButton" xml:space="preserve"><value>Şifreyi Güncelle</value></data>
+  <data name="Profile.Message.NameUpdated" xml:space="preserve"><value>Ad bilgisi güncellendi.</value></data>
+  <data name="Profile.Message.PasswordUpdated" xml:space="preserve"><value>Şifre güncellendi.</value></data>
+</root>

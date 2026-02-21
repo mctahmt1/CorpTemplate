@@ -107,13 +107,13 @@ public sealed class AdminAuthService : IAdminAuthService
     {
         if (string.IsNullOrWhiteSpace(email))
         {
-            return "Kullanici";
+            return "Kullanıcı";
         }
 
         var localPart = email.Split('@', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
         if (string.IsNullOrWhiteSpace(localPart))
         {
-            return "Kullanici";
+            return "Kullanıcı";
         }
 
         var tokens = localPart
@@ -124,7 +124,7 @@ public sealed class AdminAuthService : IAdminAuthService
 
         if (tokens.Length == 0)
         {
-            return "Kullanici";
+            return "Kullanıcı";
         }
 
         var textInfo = CultureInfo.GetCultureInfo("tr-TR").TextInfo;

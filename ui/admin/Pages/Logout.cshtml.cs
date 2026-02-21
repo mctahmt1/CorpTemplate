@@ -1,4 +1,5 @@
 using Admin.Api;
+using Admin.Contracts.Auth;
 using Admin.Security;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -23,7 +24,10 @@ public sealed class LogoutModel : PageModel
         {
             await _apiClient.PostAsync<LogoutRequest, object?>(
                 "/auth/logout",
-                new LogoutRequest(session.RefreshToken),
+                new LogoutRequest
+                {
+                    RefreshToken = session.RefreshToken
+                },
                 session.AccessToken,
                 cancellationToken);
         }
@@ -31,6 +35,4 @@ public sealed class LogoutModel : PageModel
         _authService.SignOut(HttpContext);
         return RedirectToPage("/Login");
     }
-
-    private sealed record LogoutRequest(string RefreshToken);
 }

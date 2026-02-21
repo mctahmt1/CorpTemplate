@@ -4,5 +4,5 @@ namespace CorpTemplate.Domain.Interfaces.Localization;
 
 public interface ILocalizationSettingsProvider
 {
-    Task<LocalizationRuntimeSettings> GetAsync(CancellationToken cancellationToken = default);
+    Task<LocalizationRuntimeSettings> GetAsync(string scope, CancellationToken cancellationToken = default);
 }

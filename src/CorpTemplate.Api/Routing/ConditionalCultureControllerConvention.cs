@@ -29,11 +29,20 @@ public sealed class ConditionalCultureControllerConvention : IApplicationModelCo
 
         foreach (var controller in application.Controllers)
         {
-            foreach (var selector in controller.Selectors.Where(x => x.AttributeRouteModel is not null))
+            var selectorsWithRoute = controller.Selectors
+                .Where(x => x.AttributeRouteModel is not null)
+                .ToArray();
+
+            foreach (var selector in selectorsWithRoute)
             {
-                selector.AttributeRouteModel = AttributeRouteModel.CombineAttributeRouteModel(
+                var prefixedRoute = AttributeRouteModel.CombineAttributeRouteModel(
                     culturePrefix,
                     selector.AttributeRouteModel);
+
+                controller.Selectors.Add(new SelectorModel(selector)
+                {
+                    AttributeRouteModel = prefixedRoute
+                });
             }
         }
     }

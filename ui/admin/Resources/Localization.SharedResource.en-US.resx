@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+
+  <data name="Common.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common.OperationFailed" xml:space="preserve"><value>Operation failed.</value></data>
+  <data name="Common.UnexpectedError" xml:space="preserve"><value>An unexpected error occurred during the operation.</value></data>
+  <data name="Common.UnauthorizedOperation" xml:space="preserve"><value>Unauthorized operation.</value></data>
+  <data name="Common.ForbiddenOperation" xml:space="preserve"><value>You do not have permission for this operation.</value></data>
+
+  <data name="Layout.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Layout.Users" xml:space="preserve"><value>Users</value></data>
+  <data name="Layout.LocalizationSettings" xml:space="preserve"><value>Language Settings</value></data>
+  <data name="Layout.Profile" xml:space="preserve"><value>My Profile</value></data>
+  <data name="Layout.ProfileMenu" xml:space="preserve"><value>Profile menu</value></data>
+  <data name="Layout.Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Layout.Logout" xml:space="preserve"><value>Logout</value></data>
+  <data name="Layout.Languages" xml:space="preserve"><value>Languages</value></data>
+  <data name="Layout.Theme.Dark" xml:space="preserve"><value>Dark theme</value></data>
+  <data name="Layout.Theme.Light" xml:space="preserve"><value>Light theme</value></data>
+
+  <data name="List.Show" xml:space="preserve"><value>Show</value></data>
+  <data name="List.Search" xml:space="preserve"><value>Search</value></data>
+  <data name="List.SearchAria" xml:space="preserve"><value>Search</value></data>
+  <data name="List.PageSizeAria" xml:space="preserve"><value>Records per page</value></data>
+  <data name="List.SelectedDeleteTitle" xml:space="preserve"><value>Delete selected</value></data>
+  <data name="List.FooterSummary" xml:space="preserve"><value>Showing: {0} - {1} / {2}</value></data>
+
+  <data name="Settings.Localization.Title" xml:space="preserve"><value>Language Settings</value></data>
+  <data name="Settings.Localization.Header" xml:space="preserve"><value>Admin and Web Language Configuration</value></data>
+  <data name="Settings.Localization.AdminSection" xml:space="preserve"><value>Admin Panel Languages</value></data>
+  <data name="Settings.Localization.WebSection" xml:space="preserve"><value>Web/API Languages</value></data>
+  <data name="Settings.Localization.DefaultCulture" xml:space="preserve"><value>Default Language</value></data>
+  <data name="Settings.Localization.EnabledCultures" xml:space="preserve"><value>Enabled Languages</value></data>
+  <data name="Settings.Localization.UsePrefixMultiple" xml:space="preserve"><value>Use URL language prefix for multiple languages (e.g. /en/api/...)</value></data>
+  <data name="Settings.Localization.RestartRequired" xml:space="preserve"><value>Application restart is required for Web/API route prefix changes.</value></data>
+  <data name="Settings.Localization.SaveAdmin" xml:space="preserve"><value>Save Admin Languages</value></data>
+  <data name="Settings.Localization.SaveWeb" xml:space="preserve"><value>Save Web Languages</value></data>
+  <data name="Settings.Localization.Result.SuccessTitle" xml:space="preserve"><value>Successful</value></data>
+  <data name="Settings.Localization.Result.WarningTitle" xml:space="preserve"><value>Warning</value></data>
+  <data name="Settings.Localization.Result.ErrorTitle" xml:space="preserve"><value>Error</value></data>
+  <data name="Settings.Localization.Result.CloseButton" xml:space="preserve"><value>Close</value></data>
+
+  <data name="Users.PageTitle" xml:space="preserve"><value>Users</value></data>
+  <data name="Users.ManagementTitle" xml:space="preserve"><value>User Management</value></data>
+  <data name="Users.Add" xml:space="preserve"><value>Add User</value></data>
+  <data name="Users.SearchPlaceholder" xml:space="preserve"><value>Search user</value></data>
+  <data name="Users.EntriesLabel" xml:space="preserve"><value>entries</value></data>
+  <data name="Users.BulkDelete.Button" xml:space="preserve"><value>Delete Selected</value></data>
+  <data name="Users.BulkDelete.Title" xml:space="preserve"><value>Delete selected users?</value></data>
+  <data name="Users.BulkDelete.Description" xml:space="preserve"><value>This action cannot be undone.</value></data>
+  <data name="Users.BulkDelete.Confirm" xml:space="preserve"><value>Yes, Delete</value></data>
+  <data name="Users.BulkDelete.Cancel" xml:space="preserve"><value>Cancel</value></data>
+
+  <data name="Users.Table.Title" xml:space="preserve"><value>Users</value></data>
+  <data name="Users.Table.No" xml:space="preserve"><value>No</value></data>
+  <data name="Users.Table.User" xml:space="preserve"><value>User</value></data>
+  <data name="Users.Table.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Users.Table.Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="Users.Table.CreatedAt" xml:space="preserve"><value>Created At</value></data>
+  <data name="Users.Table.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Users.Table.Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Users.Table.NoRecords" xml:space="preserve"><value>No records found.</value></data>
+  <data name="Users.Table.SelectAllAria" xml:space="preserve"><value>Select all users</value></data>
+  <data name="Users.Table.SelectRowAria" xml:space="preserve"><value>Select user</value></data>
+  <data name="Users.Status.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Users.Status.Passive" xml:space="preserve"><value>Passive</value></data>
+  <data name="Users.Action.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Users.Action.Delete" xml:space="preserve"><value>Delete</value></data>
+
+  <data name="Users.Modal.CreateTitle" xml:space="preserve"><value>New User</value></data>
+  <data name="Users.Modal.UpdateTitle" xml:space="preserve"><value>Update User</value></data>
+  <data name="Users.Modal.CloseAria" xml:space="preserve"><value>Close</value></data>
+  <data name="Users.Modal.DisplayNameLabel" xml:space="preserve"><value>Full Name</value></data>
+  <data name="Users.Modal.DisplayNamePlaceholder" xml:space="preserve"><value>Full Name</value></data>
+  <data name="Users.Modal.RoleTypeLabel" xml:space="preserve"><value>Role Type</value></data>
+  <data name="Users.Modal.RoleUserDescription" xml:space="preserve"><value>Can only use assigned screens and operations.</value></data>
+  <data name="Users.Modal.RoleAdminDescription" xml:space="preserve"><value>Provides full access to users, settings and administration operations.</value></data>
+  <data name="Users.Modal.EmailLabel" xml:space="preserve"><value>Email</value></data>
+  <data name="Users.Modal.EmailPlaceholder" xml:space="preserve"><value>example@company.com</value></data>
+  <data name="Users.Modal.PasswordCreateLabel" xml:space="preserve"><value>Password</value></data>
+  <data name="Users.Modal.PasswordUpdateLabel" xml:space="preserve"><value>Password (fill to change)</value></data>
+  <data name="Users.Modal.PasswordPlaceholder" xml:space="preserve"><value>********</value></data>
+  <data name="Users.Modal.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Users.Modal.Create" xml:space="preserve"><value>Create User</value></data>
+  <data name="Users.Modal.Save" xml:space="preserve"><value>Save</value></data>
+
+  <data name="Users.Message.CreateSuccess" xml:space="preserve"><value>User created successfully.</value></data>
+  <data name="Users.Message.UpdateSuccess" xml:space="preserve"><value>User updated successfully.</value></data>
+  <data name="Users.Message.FetchFailed" xml:space="preserve"><value>Unable to retrieve user details.</value></data>
+  <data name="Users.Message.DeleteConfirm" xml:space="preserve"><value>Are you sure you want to delete this user?</value></data>
+  <data name="Users.Message.DeleteFailed" xml:space="preserve"><value>Delete operation failed.</value></data>
+  <data name="Users.Message.DeleteError" xml:space="preserve"><value>An error occurred during delete operation.</value></data>
+  <data name="Users.Message.BulkDeleteFailed" xml:space="preserve"><value>Bulk delete operation failed.</value></data>
+  <data name="Users.Message.BulkDeleteError" xml:space="preserve"><value>An error occurred during bulk delete operation.</value></data>
+  <data name="Users.Message.NoSelection" xml:space="preserve"><value>No records selected for deletion.</value></data>
+  <data name="Users.Message.BulkDeletePartialFailed" xml:space="preserve"><value>Some records could not be deleted.</value></data>
+  <data name="Users.Message.DeletedCount" xml:space="preserve"><value>{0} records deleted.</value></data>
+  <data name="Users.Message.AlreadyDeleted" xml:space="preserve"><value>User was already deleted.</value></data>
+  <data name="Users.Message.AlreadyDeletedMany" xml:space="preserve"><value>{0} records were already deleted.</value></data>
+  <data name="Users.Message.DeletedWithSkipped" xml:space="preserve"><value>{0} records deleted, {1} records were already deleted.</value></data>
+
+  <data name="Profile.PageTitle" xml:space="preserve"><value>My Profile</value></data>
+  <data name="Profile.RoleTitle" xml:space="preserve"><value>My Role</value></data>
+  <data name="Profile.AccountInfoTitle" xml:space="preserve"><value>Account Information</value></data>
+  <data name="Profile.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Profile.DisplayName" xml:space="preserve"><value>Full Name</value></data>
+  <data name="Profile.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Profile.CreatedAt" xml:space="preserve"><value>Created At</value></data>
+  <data name="Profile.Status.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Profile.Status.Passive" xml:space="preserve"><value>Passive</value></data>
+  <data name="Profile.UpdateNameTitle" xml:space="preserve"><value>Update My Name</value></data>
+  <data name="Profile.UpdateNameButton" xml:space="preserve"><value>Save</value></data>
+  <data name="Profile.ChangePasswordTitle" xml:space="preserve"><value>Change My Password</value></data>
+  <data name="Profile.CurrentPassword" xml:space="preserve"><value>Current Password</value></data>
+  <data name="Profile.NewPassword" xml:space="preserve"><value>New Password</value></data>
+  <data name="Profile.ConfirmNewPassword" xml:space="preserve"><value>Confirm New Password</value></data>
+  <data name="Profile.ChangePasswordButton" xml:space="preserve"><value>Change Password</value></data>
+  <data name="Profile.Message.NameUpdated" xml:space="preserve"><value>Name updated.</value></data>
+  <data name="Profile.Message.PasswordUpdated" xml:space="preserve"><value>Password updated.</value></data>
+</root>

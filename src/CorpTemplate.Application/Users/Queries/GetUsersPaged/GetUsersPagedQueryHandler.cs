@@ -8,23 +8,23 @@ namespace CorpTemplate.Application.Users.Queries.GetUsersPaged;
 
 public sealed class GetUsersPagedQueryHandler : IRequestHandler<GetUsersPagedQuery, PagedResult<UserDto>>
 {
-    private readonly IManagedUserRepository _managedUserRepository;
+    private readonly IUserRepository _userRepository;
 
-    public GetUsersPagedQueryHandler(IManagedUserRepository managedUserRepository)
+    public GetUsersPagedQueryHandler(IUserRepository userRepository)
     {
-        _managedUserRepository = managedUserRepository;
+        _userRepository = userRepository;
     }
 
     public async Task<PagedResult<UserDto>> Handle(GetUsersPagedQuery request, CancellationToken cancellationToken)
     {
-        var query = _managedUserRepository.Query();
+        var query = _userRepository.Query();
 
         query = request.Sort?.ToLowerInvariant() switch
         {
-            "name_desc" => query.OrderByDescending(x => x.Name),
+            "name_desc" => query.OrderByDescending(x => x.DisplayName),
             "email" => query.OrderBy(x => x.Email),
             "email_desc" => query.OrderByDescending(x => x.Email),
-            _ => query.OrderBy(x => x.Name)
+            _ => query.OrderBy(x => x.DisplayName)
         };
 
         var totalCount = await query.CountAsync(cancellationToken);
@@ -32,7 +32,7 @@ public sealed class GetUsersPagedQueryHandler : IRequestHandler<GetUsersPagedQue
         var items = await query
             .Skip((request.Page - 1) * request.PageSize)
             .Take(request.PageSize)
-            .Select(x => new UserDto(x.Id, x.Name, x.Email, x.Phone, x.CreatedAt, x.UpdatedAt))
+            .Select(x => new UserDto(x.Id, x.DisplayName, x.Email, null, x.CreatedAt, x.UpdatedAt))
             .ToListAsync(cancellationToken);
 
         return new PagedResult<UserDto>

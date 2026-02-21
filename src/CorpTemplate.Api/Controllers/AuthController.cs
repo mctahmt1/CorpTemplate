@@ -6,6 +6,7 @@ using CorpTemplate.Application.Auth.Commands.Register;
 using CorpTemplate.Application.Auth.Commands.ResetPassword;
 using CorpTemplate.Application.Auth.DTOs;
 using CorpTemplate.Application.Common.Responses;
+using CorpTemplate.Api.Authorization;
 using CorpTemplate.Domain.Interfaces.Localization;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -27,7 +28,7 @@ public sealed class AuthController : ControllerBase
     }
 
     [HttpPost("register")]
-    [AllowAnonymous]
+    [Authorize(Policy = Policies.UsersCreate)]
     [ProducesResponseType(typeof(ApiResponse<AuthTokensDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> Register([FromBody] RegisterCommand command, CancellationToken cancellationToken)
     {

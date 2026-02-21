@@ -4,8 +4,6 @@ using CorpTemplate.Api.Authorization;
 using CorpTemplate.Api.Middleware;
 using CorpTemplate.Api.Routing;
 using CorpTemplate.Application;
-using CorpTemplate.Domain.Interfaces.Localization;
-using CorpTemplate.Domain.Models;
 using CorpTemplate.Infrastructure;
 using CorpTemplate.Infrastructure.Localization;
 using CorpTemplate.Infrastructure.Persistence.Seed;
@@ -28,46 +26,64 @@ builder.Host.UseSerilog((context, services, loggerConfiguration) =>
         .Enrich.FromLogContext();
 });
 
+builder.Services.AddMemoryCache();
+
 var localizationSection = builder.Configuration.GetSection(LocalizationOptions.SectionName);
 var localizationOptions = localizationSection.Get<LocalizationOptions>() ?? new LocalizationOptions();
+
+var configuredCultureNames = localizationOptions.SupportedCultures
+    .Where(culture => !string.IsNullOrWhiteSpace(culture))
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToList();
+
+if (configuredCultureNames.Count == 0)
+{
+    configuredCultureNames.Add(localizationOptions.DefaultCulture);
+}
+
+if (!configuredCultureNames.Contains(localizationOptions.DefaultCulture, StringComparer.OrdinalIgnoreCase))
+{
+    configuredCultureNames.Add(localizationOptions.DefaultCulture);
+}
+
+var defaultCultureName = configuredCultureNames.Contains(localizationOptions.DefaultCulture, StringComparer.OrdinalIgnoreCase)
+    ? localizationOptions.DefaultCulture
+    : configuredCultureNames[0];
+
+var supportedCultures = configuredCultureNames
+    .Select(cultureName => new CultureInfo(cultureName))
+    .ToArray();
+
+var defaultCulture = supportedCultures
+    .FirstOrDefault(culture => culture.Name.Equals(defaultCultureName, StringComparison.OrdinalIgnoreCase))
+    ?? supportedCultures[0];
+
+var routeCultureCodes = supportedCultures
+    .Select(culture => culture.TwoLetterISOLanguageName.ToLowerInvariant())
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToArray();
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
-var runtimeLocalizationSettings = await ResolveRuntimeLocalizationSettingsAsync(builder.Services, localizationOptions);
-
-var runtimeSupportedCultures = runtimeLocalizationSettings.EnabledCultures
-    .Select(culture => new CultureInfo(culture))
-    .ToList();
-
-var useLanguagePrefix = runtimeLocalizationSettings.UseLanguagePrefixWhenMultiple && runtimeSupportedCultures.Count > 1;
-var languageCodes = runtimeSupportedCultures
-    .Select(x => x.TwoLetterISOLanguageName.ToLowerInvariant())
-    .Distinct(StringComparer.OrdinalIgnoreCase)
-    .ToArray();
-
 builder.Services.AddControllers(options =>
 {
-    if (useLanguagePrefix)
+    if (routeCultureCodes.Length > 0)
     {
-        options.Conventions.Insert(0, new ConditionalCultureControllerConvention(languageCodes));
+        options.Conventions.Insert(0, new ConditionalCultureControllerConvention(routeCultureCodes));
     }
 });
 
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
-    options.DefaultRequestCulture = new RequestCulture(runtimeLocalizationSettings.DefaultCulture);
-    options.SupportedCultures = runtimeSupportedCultures;
-    options.SupportedUICultures = runtimeSupportedCultures;
-
-    if (useLanguagePrefix)
+    options.DefaultRequestCulture = new RequestCulture(defaultCulture);
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+    options.RequestCultureProviders.Insert(0, new RouteDataRequestCultureProvider
     {
-        options.RequestCultureProviders.Insert(0, new RouteDataRequestCultureProvider
-        {
-            RouteDataStringKey = "culture",
-            UIRouteDataStringKey = "culture"
-        });
-    }
+        RouteDataStringKey = "culture",
+        UIRouteDataStringKey = "culture"
+    });
 });
 
 var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
@@ -142,9 +158,11 @@ app.UseSerilogRequestLogging(options =>
 });
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseRouting();
 
 var requestLocalizationOptions = app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value;
 app.UseRequestLocalization(requestLocalizationOptions);
+app.UseMiddleware<CultureResolverMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
@@ -159,41 +177,3 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-
-static async Task<LocalizationRuntimeSettings> ResolveRuntimeLocalizationSettingsAsync(
-    IServiceCollection services,
-    LocalizationOptions fallbackOptions)
-{
-#pragma warning disable ASP0000
-    using var provider = services.BuildServiceProvider();
-#pragma warning restore ASP0000
-    var settingsProvider = provider.GetRequiredService<ILocalizationSettingsProvider>();
-    var dbSettings = await settingsProvider.GetAsync();
-
-    var whitelist = fallbackOptions.SupportedCultures
-        .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-    var enabledCultures = dbSettings.EnabledCultures
-        .Where(culture => whitelist.Contains(culture))
-        .Distinct(StringComparer.OrdinalIgnoreCase)
-        .ToList();
-
-    if (enabledCultures.Count == 0)
-    {
-        enabledCultures.Add(fallbackOptions.DefaultCulture);
-    }
-
-    var defaultCulture = whitelist.Contains(dbSettings.DefaultCulture)
-        ? dbSettings.DefaultCulture
-        : fallbackOptions.DefaultCulture;
-
-    if (!enabledCultures.Contains(defaultCulture, StringComparer.OrdinalIgnoreCase))
-    {
-        enabledCultures.Add(defaultCulture);
-    }
-
-    return new LocalizationRuntimeSettings(
-        defaultCulture,
-        enabledCultures,
-        dbSettings.UseLanguagePrefixWhenMultiple);
-}

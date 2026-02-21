@@ -6,21 +6,21 @@ namespace CorpTemplate.Application.Users.Commands.DeleteUser;
 
 public sealed class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand, bool>
 {
-    private readonly IManagedUserRepository _managedUserRepository;
+    private readonly IUserRepository _userRepository;
     private readonly IUnitOfWork _unitOfWork;
 
-    public DeleteUserCommandHandler(IManagedUserRepository managedUserRepository, IUnitOfWork unitOfWork)
+    public DeleteUserCommandHandler(IUserRepository userRepository, IUnitOfWork unitOfWork)
     {
-        _managedUserRepository = managedUserRepository;
+        _userRepository = userRepository;
         _unitOfWork = unitOfWork;
     }
 
     public async Task<bool> Handle(DeleteUserCommand request, CancellationToken cancellationToken)
     {
-        var user = await _managedUserRepository.GetByIdAsync(request.Id, cancellationToken)
+        var user = await _userRepository.GetByIdAsync(request.Id, cancellationToken)
             ?? throw new KeyNotFoundException("Users.NotFound");
 
-        _managedUserRepository.Remove(user);
+        _userRepository.Remove(user);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return true;

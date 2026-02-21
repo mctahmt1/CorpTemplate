@@ -4,6 +4,7 @@
   "Common.ServerError": "An unexpected error occurred.",
   "Auth.InvalidCredentials": "Invalid email or password.",
   "Auth.InvalidRefreshToken": "Invalid refresh token.",
+  "Auth.RoleNotFound": "Selected role is invalid.",
   "Auth.InvalidCurrentPassword": "Current password is incorrect.",
   "Auth.InvalidPasswordResetToken": "Password reset link is invalid or expired.",
   "Auth.EmailAlreadyExists": "This email is already registered.",

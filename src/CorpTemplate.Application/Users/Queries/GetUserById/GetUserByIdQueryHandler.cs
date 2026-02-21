@@ -6,18 +6,18 @@ namespace CorpTemplate.Application.Users.Queries.GetUserById;
 
 public sealed class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery, UserDto>
 {
-    private readonly IManagedUserRepository _managedUserRepository;
+    private readonly IUserRepository _userRepository;
 
-    public GetUserByIdQueryHandler(IManagedUserRepository managedUserRepository)
+    public GetUserByIdQueryHandler(IUserRepository userRepository)
     {
-        _managedUserRepository = managedUserRepository;
+        _userRepository = userRepository;
     }
 
     public async Task<UserDto> Handle(GetUserByIdQuery request, CancellationToken cancellationToken)
     {
-        var user = await _managedUserRepository.GetByIdAsync(request.Id, cancellationToken)
+        var user = await _userRepository.GetByIdAsync(request.Id, cancellationToken)
             ?? throw new KeyNotFoundException("Users.NotFound");
 
-        return new UserDto(user.Id, user.Name, user.Email, user.Phone, user.CreatedAt, user.UpdatedAt);
+        return new UserDto(user.Id, user.DisplayName, user.Email, null, user.CreatedAt, user.UpdatedAt);
     }
 }

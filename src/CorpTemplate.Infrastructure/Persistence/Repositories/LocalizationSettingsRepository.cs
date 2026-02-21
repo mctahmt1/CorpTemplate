@@ -1,3 +1,4 @@
+using CorpTemplate.Domain.Constants;
 using CorpTemplate.Domain.Entities;
 using CorpTemplate.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +16,21 @@ public sealed class LocalizationSettingsRepository : Repository<LocalizationSett
 
     public async Task<LocalizationSettings?> GetAsync(CancellationToken cancellationToken = default)
     {
-        return await _dbContext.LocalizationSettings.AsNoTracking().FirstOrDefaultAsync(cancellationToken);
+        return await GetByScopeAsync(LocalizationScopes.Web, cancellationToken);
+    }
+
+    public async Task<LocalizationSettings?> GetByScopeAsync(string scope, CancellationToken cancellationToken = default)
+    {
+        return await _dbContext.LocalizationSettings
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Scope == scope, cancellationToken);
+    }
+
+    public async Task<IReadOnlyCollection<LocalizationSettings>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return await _dbContext.LocalizationSettings
+            .AsNoTracking()
+            .OrderBy(x => x.Scope)
+            .ToArrayAsync(cancellationToken);
     }
 }

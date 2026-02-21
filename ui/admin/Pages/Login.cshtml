@@ -2,7 +2,7 @@
 @model Admin.Pages.LoginModel
 @{
     Layout = null;
-    ViewData["Title"] = "Giris";
+    ViewData["Title"] = "Giriş";
 }
 
 <!doctype html>
@@ -10,7 +10,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Admin Giris</title>
+  <title>Admin Giriş</title>
   <link href="~/assets/css/admin.css" rel="stylesheet" />
 </head>
 <body class="d-flex flex-column bg-body-tertiary">
@@ -18,7 +18,7 @@
     <div class="container container-tight py-4">
       <div class="card card-md">
         <div class="card-body">
-          <h2 class="h2 text-center mb-4">Admin Giris</h2>
+          <h2 class="h2 text-center mb-4">Admin Giriş</h2>
           <form method="post" novalidate>
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
@@ -28,27 +28,24 @@
             }
 
             <div class="mb-3">
-              <label class="form-label" asp-for="Input.Email"></label>
-              <input asp-for="Input.Email" class="form-control" type="email" autocomplete="username" />
+              <label class="form-label" for="login-email">E-posta</label>
+              <input id="login-email" asp-for="Input.Email" class="form-control" type="email" autocomplete="username" />
               <span asp-validation-for="Input.Email" class="text-danger"></span>
             </div>
 
             <div class="mb-2">
-              <label class="form-label" asp-for="Input.Password"></label>
-              <input asp-for="Input.Password" class="form-control" type="password" autocomplete="current-password" />
+              <label class="form-label" for="login-password">Şifre</label>
+              <input id="login-password" asp-for="Input.Password" class="form-control" type="password" autocomplete="current-password" />
               <span asp-validation-for="Input.Password" class="text-danger"></span>
             </div>
 
             <div class="form-footer">
-              <button type="submit" class="btn btn-primary w-100">Giris Yap</button>
+              <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
             </div>
           </form>
 
           <div class="text-center text-secondary mt-3">
-            <a asp-page="/ForgotPassword">Sifremi Unuttum?</a>
-          </div>
-          <div class="text-center text-secondary mt-3">
-            Hesabiniz yok mu? <a asp-page="/Register">Kayit Ol</a>
+            <a asp-page="/ForgotPassword">Şifremi Unuttum?</a>
           </div>
         </div>
       </div>

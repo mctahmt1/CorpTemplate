@@ -4,6 +4,7 @@
   "Common.ServerError": "Beklenmeyen bir hata oluştu.",
   "Auth.InvalidCredentials": "Geçersiz e-posta veya şifre.",
   "Auth.InvalidRefreshToken": "Geçersiz yenileme belirteci.",
+  "Auth.RoleNotFound": "Geçersiz rol seçimi.",
   "Auth.InvalidCurrentPassword": "Mevcut şifre hatalı.",
   "Auth.InvalidPasswordResetToken": "Şifre sıfırlama bağlantısı geçersiz veya süresi dolmuş.",
   "Auth.EmailAlreadyExists": "Bu e-posta adresi zaten kayıtlı.",

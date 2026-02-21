@@ -1,4 +1,5 @@
 using Admin.Api;
+using Admin.Contracts.Users;
 using Admin.Security;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -17,12 +18,13 @@ public sealed class EditModel : PageModel
     }
 
     [BindProperty]
-    public UpdateUserInput Input { get; set; } = new();
+    public UpdateAdminUserRequest Input { get; set; } = new();
 
     public string? ErrorMessage { get; private set; }
     public IReadOnlyCollection<ApiEnvelopeError> Errors { get; private set; } = Array.Empty<ApiEnvelopeError>();
     public string? SuccessMessage => TempData["SuccessMessage"] as string;
     public bool CanUpdate => _authService.HasPermission(HttpContext, PermissionCodes.UsersUpdate);
+    public string RolesDisplay { get; private set; } = "-";
 
     public async Task<IActionResult> OnGetAsync([FromRoute] Guid id, CancellationToken cancellationToken)
     {
@@ -32,8 +34,8 @@ public sealed class EditModel : PageModel
             return authResult;
         }
 
-        var response = await _apiClient.GetAsync<UserDto>(
-            $"/users/{id}",
+        var response = await _apiClient.GetAsync<AdminUserDetailDto>(
+            $"/admin/users/{id}",
             _authService.GetAccessToken(HttpContext),
             cancellationToken);
 
@@ -44,13 +46,14 @@ public sealed class EditModel : PageModel
             return Page();
         }
 
-        Input = new UpdateUserInput
+        Input = new UpdateAdminUserRequest
         {
             Id = response.Data.Id,
-            Name = response.Data.Name,
             Email = response.Data.Email,
-            Phone = response.Data.Phone
+            DisplayName = response.Data.DisplayName,
+            IsActive = response.Data.IsActive
         };
+        RolesDisplay = response.Data.Roles.Count == 0 ? "-" : string.Join(", ", response.Data.Roles);
 
         return Page();
     }
@@ -63,8 +66,8 @@ public sealed class EditModel : PageModel
             return authResult;
         }
 
-        var response = await _apiClient.PutAsync<UpdateUserInput, UserDto>(
-            $"/users/{Input.Id}",
+        var response = await _apiClient.PutAsync<UpdateAdminUserRequest, AdminUserDetailDto>(
+            $"/admin/users/{Input.Id}",
             Input,
             _authService.GetAccessToken(HttpContext),
             cancellationToken);
@@ -93,13 +96,5 @@ public sealed class EditModel : PageModel
         }
 
         return null;
-    }
-
-    public sealed class UpdateUserInput
-    {
-        public Guid Id { get; set; }
-        public string Name { get; set; } = string.Empty;
-        public string Email { get; set; } = string.Empty;
-        public string? Phone { get; set; }
     }
 }

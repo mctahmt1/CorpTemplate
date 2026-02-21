@@ -1,6 +1,6 @@
 using Admin.Api;
+using Admin.Contracts.Auth;
 using Admin.Security;
-using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -34,14 +34,13 @@ public sealed class LoginModel : PageModel
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
-        if (!ModelState.IsValid)
-        {
-            return Page();
-        }
-
         var response = await _apiClient.PostAsync<LoginRequest, AuthTokensDto>(
             "/auth/login",
-            new LoginRequest(Input.Email, Input.Password),
+            new LoginRequest
+            {
+                Email = Input.Email,
+                Password = Input.Password
+            },
             accessToken: null,
             cancellationToken);
 
@@ -63,18 +62,9 @@ public sealed class LoginModel : PageModel
 
     public sealed class LoginInput
     {
-        [Required(ErrorMessage = "E-posta alani zorunludur.")]
-        [EmailAddress(ErrorMessage = "Gecerli bir e-posta giriniz.")]
-        [Display(Name = "E-posta")]
         public string Email { get; set; } = string.Empty;
-
-        [Required(ErrorMessage = "Sifre alani zorunludur.")]
-        [StringLength(128, MinimumLength = 8, ErrorMessage = "Sifre en az 8 karakter olmalidir.")]
-        [Display(Name = "Sifre")]
         public string Password { get; set; } = string.Empty;
     }
-
-    private sealed record LoginRequest(string Email, string Password);
 
     private void AddApiErrorsToModelState<TResponse>(ApiEnvelope<TResponse> response)
     {
@@ -84,7 +74,8 @@ public sealed class LoginModel : PageModel
         {
             foreach (var error in response.Errors)
             {
-                var key = error.Code?.Trim() switch
+                var field = (error.Field ?? error.Code ?? string.Empty).Trim();
+                var key = field switch
                 {
                     "Email" => "Input.Email",
                     "Password" => "Input.Password",

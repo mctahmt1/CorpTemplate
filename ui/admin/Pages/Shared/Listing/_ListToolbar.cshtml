@@ -1,0 +1,49 @@
+@using Admin.Localization
+@using Microsoft.Extensions.Localization
+@model Admin.ViewModels.Common.ListToolbarVm
+@inject IStringLocalizer<SharedResource> L
+
+<div class="card-body border-bottom py-3">
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    <div class="text-secondary">
+      @L["List.Show"]
+      <div class="mx-2 d-inline-block">
+        <select id="@($"{Model.Prefix}-page-size-input")" class="form-select form-select-sm" aria-label="@L["List.PageSizeAria"]">
+          @foreach (var pageSize in Model.PageSizeOptions)
+          {
+            if (pageSize == Model.PageSize)
+            {
+              <option value="@pageSize" selected>@pageSize</option>
+            }
+            else
+            {
+              <option value="@pageSize">@pageSize</option>
+            }
+          }
+        </select>
+      </div>
+      @Model.EntriesLabel
+    </div>
+
+    <button
+      id="@($"{Model.Prefix}-bulk-delete-btn")"
+      type="button"
+      class="btn btn-sm btn-outline-danger d-none ms-md-3"
+      title="@L["List.SelectedDeleteTitle"]">
+      @Model.BulkDeleteButtonText (<span data-selected-count="true">0</span>)
+    </button>
+
+    <div class="ms-auto text-secondary">
+      @L["List.Search"]:
+      <div class="ms-2 d-inline-block">
+        <input
+          id="@($"{Model.Prefix}-search-input")"
+          type="text"
+          class="form-control form-control-sm"
+          value="@Model.Search"
+          placeholder="@Model.SearchPlaceholder"
+          aria-label="@L["List.SearchAria"]" />
+      </div>
+    </div>
+  </div>
+</div>

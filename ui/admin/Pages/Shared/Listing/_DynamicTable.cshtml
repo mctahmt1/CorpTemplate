@@ -1,0 +1,74 @@
+﻿@model Admin.ViewModels.Common.DynamicTableVm
+
+<div class="table-responsive" data-list-prefix="@Model.Prefix">
+  <table class="table table-selectable card-table table-vcenter text-nowrap datatable">
+    <thead>
+      <tr>
+        @if (Model.ShowSelectColumn)
+        {
+          <th class="w-1">
+            <input id="@($"{Model.Prefix}-select-all")" class="form-check-input m-0 align-middle" type="checkbox" aria-label="Tüm satırları seç" />
+          </th>
+        }
+
+        @foreach (var col in Model.Columns)
+        {
+          <th class="@col.WidthClass">
+            @if (col.Sortable)
+            {
+              <button type="button" class="btn btn-link p-0 text-reset text-decoration-none @(Model.Prefix)-sort-link" data-sort="@col.NextSortValue">
+                @col.Header
+                @if (col.IsActiveSort)
+                {
+                  <span class="ms-1">@(col.IsActiveSortDesc ? "↓" : "↑")</span>
+                }
+              </button>
+            }
+            else
+            {
+              @col.Header
+            }
+          </th>
+        }
+
+        @if (Model.ShowActionsColumn)
+        {
+          <th class="text-end">@Model.ActionsHeaderText</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (Model.Rows.Count == 0)
+      {
+        <tr>
+          <td colspan="@(Model.Columns.Count + (Model.ShowSelectColumn ? 1 : 0) + (Model.ShowActionsColumn ? 1 : 0))" class="text-secondary">@Model.EmptyText</td>
+        </tr>
+      }
+      else
+      {
+        foreach (var row in Model.Rows)
+        {
+          <tr>
+            @if (Model.ShowSelectColumn)
+            {
+              <td>
+                <input class="form-check-input m-0 align-middle @($"{Model.Prefix}-select-row")" type="checkbox" data-item-id="@row.Id" aria-label="Satır seç" />
+              </td>
+            }
+
+            @foreach (var col in Model.Columns)
+            {
+              row.Cells.TryGetValue(col.Key, out var cellValue);
+              <td>@cellValue</td>
+            }
+
+            @if (Model.ShowActionsColumn)
+            {
+              <td class="text-end">@Html.Raw(row.ActionsHtml ?? string.Empty)</td>
+            }
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

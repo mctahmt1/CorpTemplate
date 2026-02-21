@@ -1,5 +1,5 @@
 using Admin.Api;
-using System.ComponentModel.DataAnnotations;
+using Admin.Contracts.Auth;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -25,26 +25,32 @@ public sealed class ForgotPasswordModel : PageModel
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
-        if (!ModelState.IsValid)
-        {
-            return Page();
-        }
-
         var response = await _apiClient.PostAsync<ForgotPasswordRequest, object?>(
             "/auth/forgot-password",
-            new ForgotPasswordRequest(Input.Email),
+            new ForgotPasswordRequest
+            {
+                Email = Input.Email
+            },
             accessToken: null,
             cancellationToken);
 
         if (!response.Success)
         {
-            ModelState.AddModelError(string.Empty, response.Message);
+            var hasAnyError = false;
             if (response.Errors is not null)
             {
                 foreach (var error in response.Errors)
                 {
-                    ModelState.AddModelError(string.Empty, error.Message);
+                    var field = (error.Field ?? error.Code ?? string.Empty).Trim();
+                    var key = field == "Email" ? "Input.Email" : string.Empty;
+                    ModelState.AddModelError(key, error.Message);
+                    hasAnyError = true;
                 }
+            }
+
+            if (!hasAnyError)
+            {
+                ModelState.AddModelError(string.Empty, response.Message);
             }
 
             return Page();
@@ -58,11 +64,6 @@ public sealed class ForgotPasswordModel : PageModel
 
     public sealed class ForgotPasswordInput
     {
-        [Required(ErrorMessage = "E-posta alani zorunludur.")]
-        [EmailAddress(ErrorMessage = "Gecerli bir e-posta giriniz.")]
-        [Display(Name = "E-posta")]
         public string Email { get; set; } = string.Empty;
     }
-
-    private sealed record ForgotPasswordRequest(string Email);
 }
