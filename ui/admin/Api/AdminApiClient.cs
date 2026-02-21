@@ -72,6 +72,7 @@ public sealed class AdminApiClient : IAdminApiClient
     {
         var uri = BuildUri(relativePath);
         var request = new HttpRequestMessage(method, uri);
+        request.Headers.TryAddWithoutValidation("X-Client-App", "admin");
 
         if (!string.IsNullOrWhiteSpace(accessToken))
         {

@@ -88,10 +88,14 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="navbar-brand navbar-brand-autodark d-none d-lg-flex">
-          <a href="/admin" aria-label="Mctadmin"><span class="logo-mask"></span></a>
+          <a href="/admin" aria-label="Mctadmin">
+            <img src="~/assets/img/logo/mct-logo.svg" alt="MCT Software" class="mct-logo" />
+          </a>
         </div>
         <div class="d-lg-none position-absolute start-50 translate-middle-x">
-          <a href="/admin" aria-label="Mctadmin"><span class="logo-mask"></span></a>
+          <a href="/admin" aria-label="Mctadmin">
+            <img src="~/assets/img/logo/mct-logo.svg" alt="MCT Software" class="mct-logo" />
+          </a>
         </div>
 
         <div class="d-flex d-lg-none ms-auto gap-1 align-items-center">
@@ -111,9 +115,7 @@
 
           <div class="nav-item dropdown">
             <a href="#" class="nav-link d-flex lh-1 p-0 px-1" data-bs-toggle="dropdown" aria-label="@L["Layout.Languages"]">
-              <span class="badge bg-secondary-lt p-1 d-inline-flex align-items-center justify-content-center" style="min-width:32px;height:24px;">
-                <img src="@CultureFlagPath(currentCulture)" alt="@currentCulture" style="width:20px;height:14px;border-radius:2px;display:block;" onerror="this.style.display='none'" />
-              </span>
+              <img src="@CultureFlagPath(currentCulture)" alt="@currentCulture" class="header-culture-flag" onerror="this.style.display='none'" />
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
               @foreach (var culture in enabledCultures)
@@ -217,9 +219,7 @@
 
           <div class="nav-item dropdown me-2">
             <a href="#" class="nav-link px-2" data-bs-toggle="dropdown" aria-label="@L["Layout.Languages"]">
-              <span class="badge bg-secondary-lt p-1 d-inline-flex align-items-center justify-content-center" style="min-width:32px;height:24px;">
-                <img src="@CultureFlagPath(currentCulture)" alt="@currentCulture" style="width:20px;height:14px;border-radius:2px;display:block;" onerror="this.style.display='none'" />
-              </span>
+              <img src="@CultureFlagPath(currentCulture)" alt="@currentCulture" class="header-culture-flag" onerror="this.style.display='none'" />
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
               @foreach (var culture in enabledCultures)

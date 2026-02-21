@@ -85,6 +85,8 @@
   <data name="Users.Modal.PasswordCreateLabel" xml:space="preserve"><value>Şifre</value></data>
   <data name="Users.Modal.PasswordUpdateLabel" xml:space="preserve"><value>Şifre (değiştirmek için doldurun)</value></data>
   <data name="Users.Modal.PasswordPlaceholder" xml:space="preserve"><value>********</value></data>
+  <data name="Users.Modal.ActiveLabel" xml:space="preserve"><value>Hesap Durumu</value></data>
+  <data name="Users.Modal.ActiveHelp" xml:space="preserve"><value>Pasif yapılırsa kullanıcı giriş yapamaz.</value></data>
   <data name="Users.Modal.Cancel" xml:space="preserve"><value>Vazgeç</value></data>
   <data name="Users.Modal.Create" xml:space="preserve"><value>Kullanıcıyı Oluştur</value></data>
   <data name="Users.Modal.Save" xml:space="preserve"><value>Kaydet</value></data>

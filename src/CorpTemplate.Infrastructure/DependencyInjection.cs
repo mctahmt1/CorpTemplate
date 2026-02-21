@@ -32,6 +32,7 @@ public static class DependencyInjection
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
         services.Configure<LocalizationOptions>(configuration.GetSection(LocalizationOptions.SectionName));
         services.Configure<AdminSeedOptions>(configuration.GetSection(AdminSeedOptions.SectionName));
+        services.Configure<DashboardDemoSeedOptions>(configuration.GetSection(DashboardDemoSeedOptions.SectionName));
         services.Configure<PasswordResetOptions>(configuration.GetSection(PasswordResetOptions.SectionName));
         services.Configure<EmailOptions>(configuration.GetSection(EmailOptions.SectionName));
 
@@ -41,6 +42,7 @@ public static class DependencyInjection
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
         services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>();
+        services.AddScoped<IRequestAnalyticsRepository, RequestAnalyticsRepository>();
         services.AddScoped<ILocalizationSettingsRepository, LocalizationSettingsRepository>();
 
         services.AddScoped<IUnitOfWork, EfUnitOfWork>();
@@ -50,6 +52,7 @@ public static class DependencyInjection
         services.AddScoped<IPasswordResetLinkBuilder, PasswordResetLinkBuilder>();
         services.AddScoped<ICurrentUser, CurrentUser>();
         services.AddScoped<AdminUserSeeder>();
+        services.AddScoped<DashboardDemoDataSeeder>();
         services.AddSingleton<ILocalizationConfigurationProvider, LocalizationConfigurationProvider>();
         services.AddSingleton<ILocalizationSettingsProvider, LocalizationSettingsProvider>();
         services.AddSingleton<ILocalizationService, JsonLocalizationService>();

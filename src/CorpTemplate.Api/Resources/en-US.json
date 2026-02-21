@@ -28,5 +28,6 @@
   "Settings.Localization.Retrieved": "Localization settings retrieved successfully.",
   "Settings.Localization.Updated": "Localization settings updated successfully.",
   "Settings.Localization.NotFound": "Localization settings was not found.",
-  "Settings.Localization.ConcurrencyConflict": "Localization settings were changed by another process."
+  "Settings.Localization.ConcurrencyConflict": "Localization settings were changed by another process.",
+  "Dashboard.Retrieved": "Dashboard summary retrieved successfully."
 }

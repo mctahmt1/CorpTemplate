@@ -61,3 +61,23 @@ public sealed class LocalizationScopeSettingsDto
     public bool UseLanguagePrefixWhenMultiple { get; set; }
     public string RowVersion { get; set; } = string.Empty;
 }
+
+public sealed class DashboardSummaryDto
+{
+    public int TotalUsers { get; set; }
+    public int ActiveUsers { get; set; }
+    public int ApiRequestsToday { get; set; }
+    public int FailedRequestsToday { get; set; }
+    public int WebRequestsToday { get; set; }
+    public int WebUniqueVisitorsToday { get; set; }
+    public IReadOnlyCollection<DashboardDailyPointDto> DailyPoints { get; set; } = Array.Empty<DashboardDailyPointDto>();
+}
+
+public sealed class DashboardDailyPointDto
+{
+    public DateTime DateUtc { get; set; }
+    public int TotalRequests { get; set; }
+    public int FailedRequests { get; set; }
+    public int WebRequests { get; set; }
+    public int WebUniqueVisitors { get; set; }
+}

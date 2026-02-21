@@ -142,11 +142,13 @@ using (var scope = app.Services.CreateScope())
     {
         var seeder = scope.ServiceProvider.GetRequiredService<AdminUserSeeder>();
         await seeder.SeedAsync();
+        var dashboardDemoSeeder = scope.ServiceProvider.GetRequiredService<DashboardDemoDataSeeder>();
+        await dashboardDemoSeeder.SeedAsync();
     }
     catch (Exception exception)
     {
         var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("AdminUserSeeder");
-        logger.LogWarning(exception, "Admin seed could not be completed during startup.");
+        logger.LogWarning(exception, "Seed operations could not be completed during startup.");
     }
 }
 
@@ -171,6 +173,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseMiddleware<RequestAnalyticsMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 

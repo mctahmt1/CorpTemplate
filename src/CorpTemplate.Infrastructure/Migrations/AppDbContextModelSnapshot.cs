@@ -22,6 +22,72 @@ namespace CorpTemplate.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("CorpTemplate.Domain.Entities.DailyRequestMetric", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Channel")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime>("DateUtc")
+                        .HasColumnType("date");
+
+                    b.Property<int>("FailedRequests")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TotalRequests")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UniqueVisitors")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DateUtc", "Channel")
+                        .IsUnique()
+                        .HasDatabaseName("IX_DailyRequestMetrics_DateUtc_Channel");
+
+                    b.ToTable("DailyRequestMetrics", (string)null);
+                });
+
+            modelBuilder.Entity("CorpTemplate.Domain.Entities.DailyRequestVisitor", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Channel")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime>("DateUtc")
+                        .HasColumnType("date");
+
+                    b.Property<DateTimeOffset>("FirstSeenAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("VisitorHash")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DateUtc", "Channel", "VisitorHash")
+                        .IsUnique()
+                        .HasDatabaseName("IX_DailyRequestVisitors_DateUtc_Channel_VisitorHash");
+
+                    b.ToTable("DailyRequestVisitors", (string)null);
+                });
+
             modelBuilder.Entity("CorpTemplate.Domain.Entities.LocalizationSettings", b =>
                 {
                     b.Property<Guid>("Id")

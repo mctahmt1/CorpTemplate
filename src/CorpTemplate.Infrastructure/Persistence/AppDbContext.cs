@@ -17,6 +17,8 @@ public sealed class AppDbContext : DbContext
     public DbSet<UserRole> UserRoles => Set<UserRole>();
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
     public DbSet<LocalizationSettings> LocalizationSettings => Set<LocalizationSettings>();
+    public DbSet<DailyRequestMetric> DailyRequestMetrics => Set<DailyRequestMetric>();
+    public DbSet<DailyRequestVisitor> DailyRequestVisitors => Set<DailyRequestVisitor>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -281,14 +281,31 @@ abbr[title] {
     text-decoration-skip-ink: none
 }
 
-.logo-mask{
-  display:inline-block;
-  width: 140px;         /* 110 biraz küçük kalır */
-  height: 36px;         /* navbar’da daha güzel */
-  background: var(--logo);
+.mct-logo{
+  display:block;
+  width:auto;
+  height:64px;
+  max-width:220px;
+}
 
-  -webkit-mask: url("/assets/img/logo/mct-logo.svg") no-repeat center / auto 100%;
-  mask: url("/assets/img/logo/mct-logo.svg") no-repeat center / auto 100%;
+.header-culture-flag{
+  width:22px;
+  height:16px;
+  border-radius:2px;
+  display:block;
+  object-fit:cover;
+}
+
+@media (max-width: 991.98px) {
+   .mct-logo{
+    height:36px;
+    max-width:180px;
+  }
+
+  .header-culture-flag{
+    width:20px;
+    height:14px;
+  }
 }
 
 address {

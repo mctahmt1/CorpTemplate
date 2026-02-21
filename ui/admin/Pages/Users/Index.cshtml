@@ -51,6 +51,8 @@
         modalPasswordCreateLabel = L["Users.Modal.PasswordCreateLabel"].Value,
         modalPasswordUpdateLabel = L["Users.Modal.PasswordUpdateLabel"].Value,
         modalPasswordPlaceholder = L["Users.Modal.PasswordPlaceholder"].Value,
+        modalActiveLabel = L["Users.Modal.ActiveLabel"].Value,
+        modalActiveHelp = L["Users.Modal.ActiveHelp"].Value,
         modalCancel = L["Users.Modal.Cancel"].Value,
         modalCreate = L["Users.Modal.Create"].Value,
         modalSave = L["Users.Modal.Save"].Value,
@@ -98,19 +100,31 @@
       }
 
       function toErrorDetails(errors) {
-        return (errors || [])
-          .map(function (err) {
-            if (!err) {
-              return '';
-            }
+        return getUniqueMessages((errors || []).map(function (err) {
+          return err && err.message ? err.message : '';
+        }));
+      }
 
-            if (err.code) {
-              return `${err.code}: ${err.message || ''}`.trim();
-            }
+      function getUniqueMessages(messages) {
+        const result = [];
+        const seen = new Set();
 
-            return (err.message || '').trim();
-          })
-          .filter(function (x) { return !!x; });
+        (messages || []).forEach(function (message) {
+          const value = (message || '').toString().trim();
+          if (!value) {
+            return;
+          }
+
+          const key = value.toLocaleLowerCase('tr-TR');
+          if (seen.has(key)) {
+            return;
+          }
+
+          seen.add(key);
+          result.push(value);
+        });
+
+        return result;
       }
 
       function hideModalWithFallback(modalElement) {
@@ -151,6 +165,7 @@
         const email = user && user.email ? escapeHtml(user.email) : '';
         const userChecked = selectedRole.toLowerCase() === 'user' ? 'checked' : '';
         const adminChecked = selectedRole.toLowerCase() === 'admin' ? 'checked' : '';
+        const activeChecked = isActive ? 'checked' : '';
 
         return `
 <div class="modal modal-blur fade" id="create-user-modal" tabindex="-1" aria-hidden="true">
@@ -164,7 +179,6 @@
         <div id="create-user-general-message" class="alert d-none" role="alert"></div>
         <form id="create-user-form" novalidate>
           <input type="hidden" id="create-user-id" value="${isUpdate && user ? user.id : ''}" />
-          <input type="hidden" id="create-user-is-active" value="${isActive ? 'true' : 'false'}" />
           <div class="mb-3">
             <label class="form-label" for="create-user-display-name">${t.modalDisplayNameLabel}</label>
             <input id="create-user-display-name" name="displayName" class="form-control" placeholder="${t.modalDisplayNamePlaceholder}" value="${displayName}" />
@@ -218,6 +232,15 @@
               </div>
             </div>
           </div>
+          ${isUpdate ? `
+          <div class="mb-3">
+            <label class="form-label" for="create-user-is-active">${t.modalActiveLabel}</label>
+            <label class="form-check form-switch m-0">
+              <input id="create-user-is-active" class="form-check-input" type="checkbox" ${activeChecked}>
+              <span class="form-check-label">${t.modalActiveHelp}</span>
+            </label>
+          </div>
+          ` : ''}
         </form>
       </div>
       <div class="modal-footer">
@@ -309,12 +332,51 @@
       }
 
       function renderFieldErrors(errors) {
+        const grouped = {};
+
         (errors || []).forEach(function (err) {
-          const field = normalizeFieldName(err.field);
-          if (field) {
-            $(`[data-field-error="${field}"]`).text(err.message || '');
+          if (!err) {
+            return;
           }
+
+          const field = normalizeFieldName(err.field);
+          const message = (err.message || '').toString().trim();
+          if (!field || !message) {
+            return;
+          }
+
+          if (!grouped[field]) {
+            grouped[field] = [];
+          }
+
+          grouped[field].push(message);
         });
+
+        Object.keys(grouped).forEach(function (field) {
+          const messages = getUniqueMessages(grouped[field]);
+          $(`[data-field-error="${field}"]`).text(messages.join(' '));
+        });
+      }
+
+      function renderModalErrors(responseMessage, errors, fallbackMessage) {
+        const errorList = errors || [];
+        renderFieldErrors(errorList);
+
+        const generalMessagesFromErrors = getUniqueMessages(
+          errorList
+            .filter(function (err) { return !err || !normalizeFieldName(err.field); })
+            .map(function (err) { return (err && err.message) ? err.message : ''; })
+        );
+
+        const allGeneralMessages = getUniqueMessages([
+          responseMessage || '',
+          ...generalMessagesFromErrors
+        ]);
+
+        const generalMessage = allGeneralMessages[0] || fallbackMessage || '';
+        if (generalMessage) {
+          showGeneralMessage(generalMessage, false);
+        }
       }
 
       function refreshUsersTable() {
@@ -356,12 +418,7 @@
           data: JSON.stringify(payload)
         }).done(function (result) {
           if (!result || !result.success) {
-            showGeneralMessage(result?.message || t.operationFailed, false);
-            renderFieldErrors(result?.errors || []);
-            const hasFieldError = (result?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
-            if (!hasFieldError) {
-              showResultModal('error', result?.message || t.operationFailed, toErrorDetails(result?.errors));
-            }
+            renderModalErrors(result?.message, result?.errors, t.operationFailed);
             return;
           }
 
@@ -374,12 +431,7 @@
           showResultModal('success', successMessage);
         }).fail(function (xhr) {
           const response = xhr.responseJSON;
-          showGeneralMessage(response?.message || t.unexpectedError, false);
-          renderFieldErrors(response?.errors || []);
-          const hasFieldError = (response?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
-          if (!hasFieldError) {
-            showResultModal('error', response?.message || t.unexpectedError, toErrorDetails(response?.errors));
-          }
+          renderModalErrors(response?.message, response?.errors, t.unexpectedError);
         });
       }
 
@@ -392,7 +444,7 @@
           email: $('#create-user-email').val() || '',
           password: $('#create-user-password').val() || '',
           role: $('input[name="role"]:checked').val() || 'User',
-          isActive: ($('#create-user-is-active').val() || 'true').toString().toLowerCase() === 'true'
+          isActive: $('#create-user-is-active').length === 0 ? true : $('#create-user-is-active').is(':checked')
         };
 
         $.ajax({
@@ -406,12 +458,7 @@
           data: JSON.stringify(payload)
         }).done(function (result) {
           if (!result || !result.success) {
-            showGeneralMessage(result?.message || t.operationFailed, false);
-            renderFieldErrors(result?.errors || []);
-            const hasFieldError = (result?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
-            if (!hasFieldError) {
-              showResultModal('error', result?.message || t.operationFailed, toErrorDetails(result?.errors));
-            }
+            renderModalErrors(result?.message, result?.errors, t.operationFailed);
             return;
           }
 
@@ -424,12 +471,7 @@
           showResultModal('success', successMessage);
         }).fail(function (xhr) {
           const response = xhr.responseJSON;
-          showGeneralMessage(response?.message || t.unexpectedError, false);
-          renderFieldErrors(response?.errors || []);
-          const hasFieldError = (response?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
-          if (!hasFieldError) {
-            showResultModal('error', response?.message || t.unexpectedError, toErrorDetails(response?.errors));
-          }
+          renderModalErrors(response?.message, response?.errors, t.unexpectedError);
         });
       }
 

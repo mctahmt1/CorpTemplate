@@ -389,11 +389,41 @@ public sealed class LocalizationModel : PageModel
         ResultMessage = string.IsNullOrWhiteSpace(response.Message)
             ? _localizer["Common.OperationFailed"].Value
             : response.Message;
-        ResultDetails = (response.Errors ?? Array.Empty<ApiEnvelopeError>())
-            .Select(x => string.IsNullOrWhiteSpace(x.Code) ? x.Message : $"{x.Code}: {x.Message}")
+
+        var normalizedMainMessage = NormalizeErrorMessage(ResultMessage);
+        var details = (response.Errors ?? Array.Empty<ApiEnvelopeError>())
+            .Select(x => NormalizeErrorMessage(x.Message))
+            .Where(x => !string.IsNullOrWhiteSpace(x))
+            .Where(x => !x.Equals(normalizedMainMessage, StringComparison.OrdinalIgnoreCase))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToArray();
+
+        ResultDetails = details;
         ReloadAfterModalClose = false;
         RestartRequired = false;
+    }
+
+    private static string NormalizeErrorMessage(string? message)
+    {
+        var value = (message ?? string.Empty).Trim();
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
+
+        var separatorIndex = value.IndexOf(':');
+        if (separatorIndex <= 0 || separatorIndex >= value.Length - 1)
+        {
+            return value;
+        }
+
+        var prefix = value[..separatorIndex].Trim();
+        if (prefix.Length > 0 && prefix.All(char.IsLetter))
+        {
+            return value[(separatorIndex + 1)..].Trim();
+        }
+
+        return value;
     }
 
     private static List<string> NormalizeCultures(IEnumerable<string> cultures)
