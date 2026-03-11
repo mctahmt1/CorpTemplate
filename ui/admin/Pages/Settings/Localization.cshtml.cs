@@ -1,15 +1,17 @@
 ﻿using Admin.Api;
 using Admin.Contracts.Settings;
+using Admin.Infrastructure.AdminUi;
 using Admin.Localization;
 using Admin.Security;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Localization;
 using System.Globalization;
+using System.Text.Json;
 
 namespace Admin.Pages.Settings;
 
-public sealed class LocalizationModel : PageModel
+public sealed class LocalizationModel : AdminUiPageModelBase
 {
     private const string FallbackCulture = "tr-TR";
 
@@ -17,6 +19,11 @@ public sealed class LocalizationModel : PageModel
     private readonly IAdminAuthService _authService;
     private readonly IAdminUiResourceCultureProvider _resourceCultureProvider;
     private readonly IStringLocalizer<SharedResource> _localizer;
+    private const string TempResultTypeKey = "Localization.ResultType";
+    private const string TempResultMessageKey = "Localization.ResultMessage";
+    private const string TempResultDetailsKey = "Localization.ResultDetails";
+    private const string TempReloadAfterModalCloseKey = "Localization.ReloadAfterModalClose";
+    private const string TempRestartRequiredKey = "Localization.RestartRequired";
 
     public LocalizationModel(
         IAdminApiClient apiClient,
@@ -60,6 +67,7 @@ public sealed class LocalizationModel : PageModel
             return authResult;
         }
 
+        RestoreResultFromTempData();
         await LoadSettingsAsync(cancellationToken);
         return Page();
     }
@@ -81,7 +89,8 @@ public sealed class LocalizationModel : PageModel
         if (!settingsResponse.Success || settingsResponse.Data is null)
         {
             SetResultFromFailedResponse(settingsResponse);
-            return Page();
+            PersistResultToTempData();
+            return RedirectToCurrentPagePreservingRouteAndQuery();
         }
 
         var current = settingsResponse.Data;
@@ -122,12 +131,14 @@ public sealed class LocalizationModel : PageModel
             rebuilt.Admin = postedAdmin;
             Input = rebuilt;
             SetResultFromFailedResponse(updateResponse);
-            return Page();
+            PersistResultToTempData();
+            return RedirectToCurrentPagePreservingRouteAndQuery();
         }
 
         Input = MapFromResponse(updateResponse.Data);
         SetResultSuccess(updateResponse.Message, reloadAfterClose: true, restartRequired: updateResponse.Data.RestartRequired);
-        return Page();
+        PersistResultToTempData();
+        return RedirectToCurrentPagePreservingRouteAndQuery();
     }
 
     public async Task<IActionResult> OnPostSaveWebAsync(CancellationToken cancellationToken)
@@ -147,7 +158,8 @@ public sealed class LocalizationModel : PageModel
         if (!settingsResponse.Success || settingsResponse.Data is null)
         {
             SetResultFromFailedResponse(settingsResponse);
-            return Page();
+            PersistResultToTempData();
+            return RedirectToCurrentPagePreservingRouteAndQuery();
         }
 
         var current = settingsResponse.Data;
@@ -187,12 +199,14 @@ public sealed class LocalizationModel : PageModel
             rebuilt.Web = postedWeb;
             Input = rebuilt;
             SetResultFromFailedResponse(updateResponse);
-            return Page();
+            PersistResultToTempData();
+            return RedirectToCurrentPagePreservingRouteAndQuery();
         }
 
         Input = MapFromResponse(updateResponse.Data);
         SetResultSuccess(updateResponse.Message, reloadAfterClose: updateResponse.Data.RestartRequired, restartRequired: updateResponse.Data.RestartRequired);
-        return Page();
+        PersistResultToTempData();
+        return RedirectToCurrentPagePreservingRouteAndQuery();
     }
 
     private IActionResult? EnsureAuthenticated()
@@ -433,6 +447,49 @@ public sealed class LocalizationModel : PageModel
             .Select(x => x.Trim())
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
+    }
+
+    private void PersistResultToTempData()
+    {
+        TempData[TempResultTypeKey] = ResultType;
+        TempData[TempResultMessageKey] = ResultMessage ?? string.Empty;
+        TempData[TempResultDetailsKey] = JsonSerializer.Serialize(ResultDetails);
+        TempData[TempReloadAfterModalCloseKey] = ReloadAfterModalClose;
+        TempData[TempRestartRequiredKey] = RestartRequired;
+    }
+
+    private void RestoreResultFromTempData()
+    {
+        ResultType = TempData[TempResultTypeKey] as string ?? ResultType;
+        ResultMessage = TempData[TempResultMessageKey] as string;
+        ReloadAfterModalClose = ParseTempDataBool(TempData[TempReloadAfterModalCloseKey]);
+        RestartRequired = ParseTempDataBool(TempData[TempRestartRequiredKey]);
+
+        var detailsRaw = TempData[TempResultDetailsKey] as string;
+        if (string.IsNullOrWhiteSpace(detailsRaw))
+        {
+            ResultDetails = Array.Empty<string>();
+            return;
+        }
+
+        try
+        {
+            ResultDetails = JsonSerializer.Deserialize<string[]>(detailsRaw) ?? Array.Empty<string>();
+        }
+        catch (JsonException)
+        {
+            ResultDetails = Array.Empty<string>();
+        }
+    }
+
+    private static bool ParseTempDataBool(object? value)
+    {
+        return value switch
+        {
+            bool boolValue => boolValue,
+            string textValue when bool.TryParse(textValue, out var parsed) => parsed,
+            _ => false
+        };
     }
 
     public sealed class LocalizationInput

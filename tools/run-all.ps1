@@ -67,8 +67,50 @@ function Start-ProjectWindow {
 function Test-LocalPortListening {
     param([int]$Port)
 
-    $listener = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
-    return $null -ne $listener
+    $client = $null
+    $asyncResult = $null
+
+    try {
+        $client = New-Object System.Net.Sockets.TcpClient
+        $asyncResult = $client.BeginConnect("127.0.0.1", $Port, $null, $null)
+
+        if (-not $asyncResult.AsyncWaitHandle.WaitOne(500)) {
+            return $false
+        }
+
+        $client.EndConnect($asyncResult) | Out-Null
+        return $client.Connected
+    }
+    catch {
+        return $false
+    }
+    finally {
+        if ($asyncResult -and $asyncResult.AsyncWaitHandle) {
+            $asyncResult.AsyncWaitHandle.Close()
+        }
+
+        if ($client) {
+            $client.Close()
+        }
+    }
+}
+
+function Wait-LocalPortListening {
+    param(
+        [int]$Port,
+        [int]$TimeoutSeconds = 30
+    )
+
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    while ((Get-Date) -lt $deadline) {
+        if (Test-LocalPortListening -Port $Port) {
+            return $true
+        }
+
+        Start-Sleep -Milliseconds 500
+    }
+
+    return $false
 }
 
 $apiRun = 'dotnet run --project "src/CorpTemplate.Api/CorpTemplate.Api.csproj" --launch-profile https'
@@ -80,6 +122,12 @@ if (Test-LocalPortListening -Port 7135) {
 else {
     Start-ProjectWindow -Title "CorpTemplate API" -RunCommand $apiRun
 }
+
+if (-not (Wait-LocalPortListening -Port 7135 -TimeoutSeconds 40)) {
+    throw "CorpTemplate API (7135) belirtilen surede acilamadi. API penceresindeki hatayi kontrol edin."
+}
+
+Write-Host ">> CorpTemplate API hazir (https://localhost:7135)."
 
 if (Test-LocalPortListening -Port 7271) {
     Write-Host ">> CorpTemplate Admin UI zaten calisiyor (https://localhost:7271). Yeni process baslatilmadi."

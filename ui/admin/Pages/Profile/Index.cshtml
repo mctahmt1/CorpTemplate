@@ -100,7 +100,8 @@
       const updateNameUrl = '@Url.Page("/Profile/Index", "UpdateNameAjax")';
       const changePasswordUrl = '@Url.Page("/Profile/Index", "ChangePasswordAjax")';
       const antiForgeryToken = $('input[name="__RequestVerificationToken"]').first().val();
-      const bootstrapApi = window.bootstrap || (window.mctadmin && window.mctadmin.bootstrap);
+      const nameFields = ['DisplayName'];
+      const passwordFields = ['CurrentPassword', 'NewPassword', 'ConfirmNewPassword'];
 
       const t = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new
       {
@@ -146,85 +147,24 @@
 
       function showResultModal(type, message, details) {
         const feedback = window.AdminUiFeedback || window.AdminListCommon;
-        if (feedback && typeof feedback.openResultModal === 'function') {
-          feedback.openResultModal({
-            type: type,
-            title: type === 'success' ? t.resultSuccessTitle : t.resultErrorTitle,
-            message: message,
-            details: details || [],
-            closeText: t.resultCloseButton
-          });
+        if (!feedback || typeof feedback.openResultModal !== 'function') {
+          console.error('Result modal helper is not available.');
           return;
         }
 
-        const modalId = `profile-result-fallback-${Date.now()}`;
-        const statusClass = type === 'success' ? 'bg-success' : 'bg-danger';
-        const iconClass = type === 'success' ? 'text-green' : 'text-danger';
-        const iconPaths = type === 'success'
-          ? '<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M9 12l2 2l4 -4"></path>'
-          : '<path d="M12 9v4"></path><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"></path><path d="M12 16h.01"></path>';
-        const safeTitle = $('<div>').text(type === 'success' ? t.resultSuccessTitle : t.resultErrorTitle).html();
-        const safeMessage = $('<div>').text(message || '').html();
-        const safeClose = $('<div>').text(t.resultCloseButton).html();
-        const detailHtml = (details || [])
-          .map(function (x) { return `<li>${$('<div>').text(x || '').html()}</li>`; })
-          .join('');
-
-        const html = `
-<div class="modal modal-blur fade" id="${modalId}" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-sm modal-dialog-centered">
-    <div class="modal-content">
-      <button type="button" class="btn-close" data-fallback-close="true" aria-label="${safeClose}"></button>
-      <div class="modal-status ${statusClass}"></div>
-      <div class="modal-body text-center py-4">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon mb-2 ${iconClass} icon-lg">${iconPaths}</svg>
-        <h3>${safeTitle}</h3>
-        <div class="text-secondary">${safeMessage}</div>
-        ${detailHtml ? `<ul class="text-start mb-0 mt-2">${detailHtml}</ul>` : ''}
-      </div>
-      <div class="modal-footer">
-        <div class="w-100">
-          <button type="button" class="btn btn-primary w-100" data-fallback-close="true">${safeClose}</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>`;
-
-        $('body').append(html);
-        const modalElement = document.getElementById(modalId);
-        if (bootstrapApi && bootstrapApi.Modal) {
-          const modal = new bootstrapApi.Modal(modalElement);
-          modal.show();
-        } else {
-          modalElement.classList.add('show');
-          modalElement.style.display = 'block';
-          modalElement.removeAttribute('aria-hidden');
-          document.body.classList.add('modal-open');
-          $('body').append('<div class="modal-backdrop fade show"></div>');
-        }
-
-        $(document).off('click', `[data-fallback-close="true"]`).on('click', `[data-fallback-close="true"]`, function () {
-          const modalInstance = bootstrapApi && bootstrapApi.Modal
-            ? bootstrapApi.Modal.getInstance(modalElement)
-            : null;
-          if (modalInstance) {
-            modalInstance.hide();
-          }
-
-          modalElement.classList.remove('show');
-          modalElement.style.display = 'none';
-          modalElement.setAttribute('aria-hidden', 'true');
-          document.body.classList.remove('modal-open');
-          $('.modal-backdrop').remove();
-          $(`#${modalId}`).remove();
+        feedback.openResultModal({
+          type: type,
+          title: type === 'success' ? t.resultSuccessTitle : t.resultErrorTitle,
+          message: message,
+          details: details || [],
+          closeText: t.resultCloseButton
         });
       }
 
       function renderNameErrors(errors) {
         (errors || []).forEach(function (err) {
           const field = normalizeFieldName(err.field);
-          if (field) {
+          if (field && nameFields.includes(field)) {
             $(`[data-name-field-error="${field}"]`).text(err.message || '');
           }
         });
@@ -233,9 +173,16 @@
       function renderPasswordErrors(errors) {
         (errors || []).forEach(function (err) {
           const field = normalizeFieldName(err.field);
-          if (field) {
+          if (field && passwordFields.includes(field)) {
             $(`[data-password-field-error="${field}"]`).text(err.message || '');
           }
+        });
+      }
+
+      function hasMatchingFieldError(errors, allowedFields) {
+        return (errors || []).some(function (err) {
+          const field = normalizeFieldName(err.field);
+          return !!field && allowedFields.includes(field);
         });
       }
 
@@ -259,7 +206,7 @@
         }).done(function (result) {
           if (!result || !result.success) {
             renderNameErrors(result?.errors || []);
-            const hasFieldError = (result?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+            const hasFieldError = hasMatchingFieldError(result?.errors || [], nameFields);
             if (!hasFieldError) {
               showResultModal('error', result?.message || t.operationFailed, toErrorDetails(result?.errors));
             }
@@ -273,7 +220,7 @@
         }).fail(function (xhr) {
           const response = xhr.responseJSON;
           renderNameErrors(response?.errors || []);
-          const hasFieldError = (response?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+          const hasFieldError = hasMatchingFieldError(response?.errors || [], nameFields);
           if (!hasFieldError) {
             showResultModal('error', response?.message || t.unexpectedError, toErrorDetails(response?.errors));
           }
@@ -302,7 +249,7 @@
         }).done(function (result) {
           if (!result || !result.success) {
             renderPasswordErrors(result?.errors || []);
-            const hasFieldError = (result?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+            const hasFieldError = hasMatchingFieldError(result?.errors || [], passwordFields);
             if (!hasFieldError) {
               showResultModal('error', result?.message || t.operationFailed, toErrorDetails(result?.errors));
             }
@@ -316,7 +263,7 @@
         }).fail(function (xhr) {
           const response = xhr.responseJSON;
           renderPasswordErrors(response?.errors || []);
-          const hasFieldError = (response?.errors || []).some(function (err) { return !!normalizeFieldName(err.field); });
+          const hasFieldError = hasMatchingFieldError(response?.errors || [], passwordFields);
           if (!hasFieldError) {
             showResultModal('error', response?.message || t.unexpectedError, toErrorDetails(response?.errors));
           }

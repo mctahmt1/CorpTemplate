@@ -1,4 +1,4 @@
-﻿using Admin.Api;
+using Admin.Api;
 using Admin.Contracts.Profile;
 using Admin.Localization;
 using Admin.Security;
@@ -55,7 +55,7 @@ public sealed class IndexModel : PageModel
 
         if (!response.Success || response.Data is null)
         {
-            return BuildErrorJson(response);
+            return BuildFormErrorJson(response, ["DisplayName"]);
         }
 
         _authService.UpdateDisplayName(HttpContext, response.Data.DisplayName);
@@ -85,7 +85,7 @@ public sealed class IndexModel : PageModel
 
         if (!response.Success)
         {
-            return BuildErrorJson(response);
+            return BuildFormErrorJson(response, ["CurrentPassword", "NewPassword", "ConfirmNewPassword"]);
         }
 
         return new JsonResult(new
@@ -123,18 +123,27 @@ public sealed class IndexModel : PageModel
         NameInput.DisplayName = Profile.DisplayName;
     }
 
-    private JsonResult BuildErrorJson<T>(ApiEnvelope<T> response)
+    private JsonResult BuildFormErrorJson<T>(ApiEnvelope<T> response, string[] allowedFields)
     {
+        var allowed = new HashSet<string>(allowedFields, StringComparer.OrdinalIgnoreCase);
+        var errors = (response.Errors ?? Array.Empty<ApiEnvelopeError>())
+            .Select(x =>
+            {
+                var normalizedField = NormalizeFieldName(x.Field);
+                return new
+                {
+                    code = x.Code,
+                    message = x.Message,
+                    field = normalizedField is not null && allowed.Contains(normalizedField) ? normalizedField : null
+                };
+            })
+            .ToArray();
+
         return new JsonResult(new
         {
             success = false,
             message = response.Message,
-            errors = (response.Errors ?? Array.Empty<ApiEnvelopeError>()).Select(x => new
-            {
-                code = x.Code,
-                message = x.Message,
-                field = x.Field
-            })
+            errors
         })
         {
             StatusCode = StatusCodes.Status400BadRequest
@@ -154,8 +163,13 @@ public sealed class IndexModel : PageModel
         };
     }
 
-    public sealed class UpdateNameInput
+    private static string? NormalizeFieldName(string? field)
     {
-        public string DisplayName { get; set; } = string.Empty;
+        if (string.IsNullOrWhiteSpace(field))
+        {
+            return null;
+        }
+
+        return field.Trim().Split('.').LastOrDefault();
     }
 }

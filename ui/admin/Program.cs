@@ -1,29 +1,29 @@
-﻿using Admin.Api;
 using Admin.Configuration;
+using Admin.Infrastructure.AdminUi;
 using Admin.Localization;
 using Admin.Security;
 using Microsoft.AspNetCore.Localization;
-using Microsoft.AspNetCore.Mvc.ApplicationModels;
 using Microsoft.Extensions.Options;
 using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.Configure<AdminApiOptions>(builder.Configuration.GetSection(AdminApiOptions.SectionName));
-builder.Services.Configure<AdminUiLocalizationOptions>(builder.Configuration.GetSection(AdminUiLocalizationOptions.SectionName));
-builder.Services.AddHttpClient<IAdminApiClient, AdminApiClient>();
-builder.Services.AddSingleton<IAdminAuthService, AdminAuthService>();
-builder.Services.AddSingleton<IAdminUiResourceCultureProvider, AdminUiResourceCultureProvider>();
-builder.Services.AddSingleton<IAdminUiLocalizationRuntimeProvider, AdminUiLocalizationRuntimeProvider>();
-builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
-builder.Services.AddMemoryCache();
+builder.Services.AddRouting(options =>
+{
+    options.LowercaseUrls = true;
+    options.LowercaseQueryStrings = true;
+});
+
+builder.Services.AddAdminUiCoreServices(builder.Configuration);
 
 var localizationOptions = builder.Configuration.GetSection(AdminUiLocalizationOptions.SectionName).Get<AdminUiLocalizationOptions>()
                          ?? new AdminUiLocalizationOptions();
+
 var supportedCultureNames = localizationOptions.SupportedCultures
     .Where(x => !string.IsNullOrWhiteSpace(x))
     .Distinct(StringComparer.OrdinalIgnoreCase)
     .ToArray();
+
 if (supportedCultureNames.Length == 0)
 {
     supportedCultureNames = [localizationOptions.DefaultCulture];
@@ -44,27 +44,10 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.SupportedUICultures = supportedCultures;
 });
 
-builder.Services.AddDistributedMemoryCache();
-builder.Services.AddSession(options =>
-{
-    options.Cookie.Name = "__admin.session";
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
-    options.IdleTimeout = TimeSpan.FromHours(12);
-});
-
 builder.Services
     .AddRazorPages(options =>
     {
-        options.Conventions.AddFolderRouteModelConvention("/", model =>
-        {
-            foreach (var selector in model.Selectors)
-            {
-                selector.AttributeRouteModel!.Template = AttributeRouteModel.CombineTemplates(
-                    "admin",
-                    selector.AttributeRouteModel!.Template);
-            }
-        });
+        options.Conventions.AddAdminKebabRoutes();
     })
     .AddViewLocalization()
     .AddDataAnnotationsLocalization();
@@ -85,31 +68,11 @@ app.UseRequestLocalization(requestLocalizationOptions);
 
 app.UseSession();
 app.UseMiddleware<AdminCultureMiddleware>();
-
 app.UseAuthorization();
-
-app.Use(async (context, next) =>
-{
-    if (context.Request.Path.StartsWithSegments("/admin", out var remainingPath)
-        && !remainingPath.StartsWithSegments("/login")
-        && !remainingPath.StartsWithSegments("/forgot-password")
-        && !remainingPath.StartsWithSegments("/reset-password")
-        && !remainingPath.StartsWithSegments("/logout")
-        && !remainingPath.StartsWithSegments("/forbidden"))
-    {
-        var authService = context.RequestServices.GetRequiredService<IAdminAuthService>();
-        if (!authService.IsAuthenticated(context))
-        {
-            context.Response.Redirect("/admin/login");
-            return;
-        }
-    }
-
-    await next();
-});
+app.UseMiddleware<AdminAuthRedirectMiddleware>();
 
 app.MapGet("/", (HttpContext context, IAdminAuthService authService) =>
     Results.Redirect(authService.IsAuthenticated(context) ? "/admin" : "/admin/login", permanent: false));
-app.MapRazorPages();
 
+app.MapRazorPages();
 app.Run();
